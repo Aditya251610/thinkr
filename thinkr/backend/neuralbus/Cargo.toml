@@ -1,0 +1,32 @@
+[package]
+name = "neuralbus"
+version = "0.1.0"
+edition = "2021"
+authors = ["Thinkr Dev Team"]
+description = "NeuralBus — async cognitive message bus for Thinkr backend"
+
+[dependencies]
+# Local shared crate
+common = { version = "0.1.0", path = "../common" }
+
+# Serialization & data handling
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Async runtime
+tokio = { version = "1.47.1", features = ["full"] }
+
+# Logging and tracing
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.20", features = ["env-filter", "fmt", "std"] }
+
+# Error handling
+anyhow = "1.0"
+
+# Utilities
+uuid = { version = "1.8", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Testing and development (optional)
+[dev-dependencies]
+tokio = { version = "1.47.1", features = ["full"] }

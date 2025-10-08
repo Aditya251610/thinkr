@@ -1,0 +1,4 @@
+app_name = "Thinkr"
+environment = "default"
+port = 3000
+log_level = "info"

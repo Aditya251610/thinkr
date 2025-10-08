@@ -1,0 +1,14 @@
+[workspace]
+members = [
+    "services/api-gateway",
+    "services/kernel-service",
+    "services/planner-service",
+    "services/reasoner-service",
+    "services/executor-service",
+    "services/memory-service",
+    "services/monitor-service",
+    "services/agent-service",
+    "common",
+    "neuralbus"
+]
+resolver = "2"

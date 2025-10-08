@@ -1,0 +1,4 @@
+app_name = "Thinkr NeuralBus Dev"
+environment = "development"
+port = 3000
+log_level = "debug"

@@ -1,0 +1,55 @@
+# Rust build artifacts
+/target/
+**/target/
+
+# Cargo files
+Cargo.lock
+**/Cargo.lock
+
+# Environment and secrets
+**/deployment/env/dev.env
+**/deployment/env/prod.env
+**/deployment/env/staging.env
+
+# dotenv files
+.env
+**/.env
+**/.env.*
+!**/.env.example
+
+# VSCode settings
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Python cache (if any)
+__pycache__/
+*.pyc
+
+# Node modules (if any)
+node_modules/
+
+# Misc
+*.swp
+*.swo
+
+# Ignore local scripts output
+scripts/*.log
+
+# Ignore Helm chart local values
+**/helm/values.yaml
+
+# Ignore Terraform state
+**/terraform/*.tfstate
+**/terraform/*.tfstate.backup
+
+# Ignore Kubernetes secrets
+**/k8s/secrets/
+
+# Ignore CI/CD temp files
+ci-cd/scripts/*.log
