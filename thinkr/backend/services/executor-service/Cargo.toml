@@ -1,6 +1,16 @@
 [package]
 name = "executor-service"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+# local workspace crates
+common = { path = "../../common", version = "0.1.0" }
+neuralbus = { path = "../../neuralbus", version = "0.1.0" }
+
+# runtime + utilities
+tokio = { version = "1.47.1", features = ["full"] }
+tracing = "0.1.41"
+serde_json = "1.0.145"
+uuid = { version = "1.18.1", features = ["v4"] }
+anyhow = "1.0.100"

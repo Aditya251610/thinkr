@@ -1,3 +1,120 @@
-fn main() {
-    println!("Hello, world!");
+//! kernel-service/src/main.rs
+//!
+//! Thinkr Kernel Service — central orchestrator for all subsystems.
+//!
+//! Responsibilities:
+//! - Initialize logging and configuration
+//! - Start NeuralBus
+//! - Register all default handlers (Planner, Executor, Logger)
+//! - Spawn planner/executor background services
+//! - Listen for shutdown signals and gracefully terminate
+
+use std::time::Duration;
+use tokio::signal;
+use tracing::{error, info, warn};
+use common::{config::Settings, utils::logger::init_logger};
+use neuralbus::{BusConfig, BusController};
+use neuralbus::handler::register_default_handlers;
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    // 1️⃣ Initialize logger
+    init_logger();
+    info!("🚀 Starting Thinkr Kernel Service...");
+
+    // 2️⃣ Load configuration
+    let settings = Settings::load().expect("Failed to load kernel settings");
+    info!(
+        "⚙️ Loaded configuration: app_name={}, env={}, port={}",
+        settings.app_name, settings.environment, settings.port
+    );
+
+    // 3️⃣ Initialize the NeuralBus system
+    let bus_cfg = BusConfig {
+        inbound_capacity: 1024,
+        subscriber_capacity: 64,
+        send_timeout_ms: 300,
+    };
+    let controller = BusController::start(bus_cfg).await?;
+    info!("🧠 NeuralBus initialized successfully");
+
+    // 4️⃣ Register default handlers (Planner, Executor, Logger)
+    register_default_handlers(&controller).await;
+    info!("✅ Default handlers registered");
+
+    // 5️⃣ Simulate startup of other background services
+    let planner = tokio::spawn(run_planner_service(controller.clone()));
+    let executor = tokio::spawn(run_executor_service(controller.clone()));
+    let monitor = tokio::spawn(run_monitor_service(controller.clone()));
+
+    // 6️⃣ Listen for shutdown signals (Ctrl+C, SIGTERM)
+    info!("🧩 Thinkr Kernel running — press Ctrl+C to stop.");
+    signal::ctrl_c().await.expect("Failed to listen for Ctrl+C");
+
+    warn!("🧩 Shutting down Thinkr Kernel gracefully...");
+    controller.shutdown().await;
+
+    // Wait for background services to stop
+    let _ = tokio::join!(planner, executor, monitor);
+    info!("🧹 Kernel shutdown complete. Goodbye 👋");
+
+    Ok(())
+}
+
+/// Simulated planner background task.
+/// In future, this will start `planner-service` as its own crate.
+async fn run_planner_service(controller: BusController) {
+    info!("🧠 Planner service started");
+    loop {
+        tokio::time::sleep(Duration::from_secs(5)).await;
+        if let Err(e) = controller
+            .publish(neuralbus::BusMessage::CognitiveEvent {
+                event: serde_json::json!({
+                    "service": "planner",
+                    "message": "Planning next phase..."
+                }),
+            })
+            .await
+        {
+            error!(error = %e, "Failed to publish planner event");
+        }
+    }
+}
+
+/// Simulated executor background task.
+async fn run_executor_service(controller: BusController) {
+    info!("⚙️ Executor service started");
+    loop {
+        tokio::time::sleep(Duration::from_secs(8)).await;
+        if let Err(e) = controller
+            .publish(neuralbus::BusMessage::CognitiveEvent {
+                event: serde_json::json!({
+                    "service": "executor",
+                    "message": "Executing task batch..."
+                }),
+            })
+            .await
+        {
+            error!(error = %e, "Failed to publish executor event");
+        }
+    }
+}
+
+/// Simulated monitor background task.
+async fn run_monitor_service(controller: BusController) {
+    info!("📡 Monitor service started");
+    loop {
+        tokio::time::sleep(Duration::from_secs(10)).await;
+        if let Err(e) = controller
+            .publish(neuralbus::BusMessage::CognitiveEvent {
+                event: serde_json::json!({
+                    "service": "monitor",
+                    "message": "System health check OK"
+                }),
+            })
+            .await
+        {
+            error!(error = %e, "Failed to publish monitor event");
+        }
+    }
 }

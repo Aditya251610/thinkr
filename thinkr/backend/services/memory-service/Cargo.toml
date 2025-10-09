@@ -2,5 +2,18 @@
 name = "memory-service"
 version = "0.1.0"
 edition = "2024"
+publish = false
 
 [dependencies]
+# Workspace crates
+common = { path = "../common", version = "0.1.0" }
+neuralbus = { path = "../neuralbus", version = "0.1.0" }
+
+# Libraries
+tokio = { version = "1.47.1", features = ["full"] }
+tracing = "0.1.41"
+anyhow = "1.0.100"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+chrono = "0.4.42"
+uuid = { version = "1.18.1", features = ["v4"] }

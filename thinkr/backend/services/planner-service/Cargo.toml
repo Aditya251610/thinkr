@@ -4,3 +4,13 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# workspace local crates
+common = { path = "../../common" }
+neuralbus = { path = "../../neuralbus" }
+
+# runtime + utilities
+tokio = { version = "1.47.1", features = ["full"] }
+serde_json = "1.0.145"
+anyhow = "1.0"
+tracing = "0.1.41"
+uuid = { version = "1.8", features = ["v4"] }

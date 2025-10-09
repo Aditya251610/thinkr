@@ -20,6 +20,14 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 [[package]]
 name = "agent-service"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "ahash"
@@ -66,6 +74,14 @@ checksum = "a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61"
 [[package]]
 name = "api-gateway"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "arraydeque"
@@ -308,6 +324,15 @@ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
 [[package]]
 name = "executor-service"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "uuid",
+]
 
 [[package]]
 name = "find-msvc-tools"
@@ -454,6 +479,14 @@ dependencies = [
 [[package]]
 name = "kernel-service"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "lazy_static"
@@ -500,6 +533,14 @@ checksum = "f52b00d39961fc5b2736ea853c9cc86238e165017a493d1d5c8eac6bdc4cc273"
 [[package]]
 name = "memory-service"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "minimal-lexical"
@@ -530,6 +571,14 @@ dependencies = [
 [[package]]
 name = "monitor-service"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "neuralbus"
@@ -680,6 +729,15 @@ checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
 [[package]]
 name = "planner-service"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "uuid",
+]
 
 [[package]]
 name = "proc-macro2"
@@ -708,6 +766,14 @@ checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
 [[package]]
 name = "reasoner-service"
 version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "common",
+ "neuralbus",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "redox_syscall"
