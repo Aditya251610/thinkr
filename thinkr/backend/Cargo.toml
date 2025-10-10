@@ -8,6 +8,7 @@ members = [
     "services/memory-service",
     "services/monitor-service",
     "services/agent-service",
+    "services/auth-service",
     "common",
     "neuralbus"
 ]
