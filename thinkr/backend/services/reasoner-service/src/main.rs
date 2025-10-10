@@ -1,97 +1,186 @@
-use std::sync::Arc;
-
 use anyhow::Result;
-use serde_json::json;
-use tokio::time::{sleep, Duration};
-use tracing::{info, warn};
-
+use chrono::Utc;
 use common::config::Settings;
 use common::utils::logger;
 use neuralbus::{BusConfig, BusController, BusMessage};
+use once_cell::sync::Lazy;
+use serde_json::{json, Value};
+use std::sync::Arc;
+use tokio::time::{sleep, Duration, Instant};
+use tokio::sync::Mutex as TokioMutex;
+use tracing::{error, info, warn};
+
+/// Heartbeat interval (seconds)
+const HEARTBEAT_INTERVAL_SECS: u64 = 10;
+/// Retry attempts for publishing
+const PUBLISH_RETRIES: usize = 3;
+/// Delay between publish retries
+const PUBLISH_RETRY_DELAY_MS: u64 = 200;
+
+/// A small in-memory stats struct for demonstration (wrap in tokio::sync::Mutex when shared).
+#[derive(Default)]
+struct ReasonerStats {
+    executions_total: u64,
+    executions_failed: u64,
+}
+
+impl ReasonerStats {
+    fn record_exec(&mut self, success: bool) {
+        self.executions_total += 1;
+        if !success {
+            self.executions_failed += 1;
+        }
+    }
+
+    fn failure_rate(&self) -> f64 {
+        if self.executions_total == 0 {
+            0.0
+        } else {
+            self.executions_failed as f64 / self.executions_total as f64
+        }
+    }
+
+    fn summary(&self) -> Value {
+        json!({
+            "executions_total": self.executions_total,
+            "executions_failed": self.executions_failed,
+            "failure_rate": self.failure_rate()
+        })
+    }
+}
+
+/// Shared async-safe last-heartbeat timestamp.
+/// Use tokio::sync::Mutex so guards are `Send`.
+static LAST_HB: Lazy<TokioMutex<Option<Instant>>> =
+    Lazy::new(|| TokioMutex::new(None));
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    // init logger early
+    // Init logging and settings
     logger::init_logger();
-
-    // load settings (from common::config::Settings)
-    let settings = Settings::load().expect("Failed to load settings");
+    let settings = Settings::load()?;
     info!(
-        "🔎 Reasoner Service starting: app_name={} env={} port={}",
+        "🧠 Reasoner Service starting: app_name={} env={} port={}",
         settings.app_name, settings.environment, settings.port
     );
 
-    // Start bus controller (NeuralBus)
-    let cfg = BusConfig {
+    // Start bus controller
+    let controller = BusController::start(BusConfig {
         inbound_capacity: 1024,
         subscriber_capacity: 256,
         send_timeout_ms: 500,
-    };
-    let controller = BusController::start(cfg).await?;
-    info!("✅ BusController started for Reasoner service");
+    })
+    .await?;
+    info!("✅ BusController started for Reasoner Service");
 
-    // Register the reasoner handler
-    // We'll analyze ExecutionResult events and take action:
-    // - If status != "completed", create a follow-up GoalSubmitted to retry / investigate.
-    // - If status == "completed" but duration_ms is high, emit a CognitiveEvent for monitoring.
+    // Shared stats (wrapped in an Arc<Mutex<_>> to share with handlers)
+    let stats = Arc::new(TokioMutex::new(ReasonerStats::default()));
+
+    // Spawn an observer handler that watches bus messages and occasionally emits control signals
     {
-        // clone controller for closure capture (avoid move/borrow issues)
+        // clone for handler registration
         let ctrl_for_handler = controller.clone();
+        let stats_for_handler = stats.clone();
+
+        // spawn_handler requires a controller value (we clone before calling spawn_handler)
         ctrl_for_handler
-            .spawn_handler("reasoner", move |msg_arc| {
+            .clone()
+            .spawn_handler("reasoner-observer", move |msg| {
                 let ctrl = ctrl_for_handler.clone();
+                let stats = stats_for_handler.clone();
+
                 async move {
-                    match &*msg_arc {
+                    // Quick ignore: don't react to our own service cognitive events if desired
+                    if let BusMessage::CognitiveEvent { event } = &*msg {
+                        if event
+                            .get("service")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s == "reasoner")
+                            .unwrap_or(false)
+                        {
+                            // ignore our own reasoner heartbeats/events
+                            return;
+                        }
+                    }
+
+                    // Inspect message and update stats
+                    match &*msg {
                         BusMessage::ExecutionResult { result } => {
-                            // example shape: { "goal_id": "...", "task": "...", "status": "completed", "duration_ms": 250 }
-                            let status = result
+                            // assume result.status exists and is "completed" or "failed"
+                            let success = result
                                 .get("status")
                                 .and_then(|v| v.as_str())
-                                .unwrap_or_default()
-                                .to_lowercase();
+                                .map(|s| s == "completed")
+                                .unwrap_or(false);
 
-                            let goal_id = result
-                                .get("goal_id")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("unknown")
-                                .to_string();
-
-                            if status != "completed" {
-                                // failed or partial: submit a retry goal with context
-                                let retry_payload = json!({
-                                    "title": format!("Retry: {}", result.get("task").and_then(|t| t.as_str()).unwrap_or("task")),
-                                    "description": format!("Reasoner detected failure for goal {} (status={}). Scheduling retry.", goal_id, status),
-                                    "source": "reasoner",
-                                    "origin_goal": goal_id,
-                                    "priority": "High",
-                                });
-
-                                if let Err(e) = ctrl.publish(BusMessage::GoalSubmitted {
-                                    goal_id: format!("reasoner-retry-{}", uuid::Uuid::new_v4()),
-                                    payload: retry_payload,
-                                }).await {
-                                    warn!(error = %e, "reasoner failed to publish retry goal");
-                                } else {
-                                    info!(origin = %goal_id, "Reasoner scheduled retry goal");
-                                }
-                            } else {
-                                // success: optionally check perf signals
-                                if let Some(duration) = result.get("duration_ms").and_then(|d| d.as_i64()) {
-                                    if duration > 1000 {
-                                        // high duration — notify monitor / logging via CognitiveEvent
-                                        let evt = json!({
-                                            "message": "Execution slow",
-                                            "goal_id": goal_id,
-                                            "duration_ms": duration,
-                                            "service": "reasoner"
-                                        });
-                                        let _ = ctrl.publish(BusMessage::CognitiveEvent { event: evt }).await;
-                                    }
-                                }
+                            {
+                                let mut s = stats.lock().await;
+                                s.record_exec(success);
                             }
                         }
-                        _ => {
-                            // ignore other messages
+                        BusMessage::GoalUpdate { goal_id, .. } => {
+                            info!(%goal_id, "🧠 Reasoner observed GoalUpdate");
+                        }
+                        _ => {}
+                    }
+
+                    // Heartbeat rate limiting + maybe trigger a replan if failure rate high
+                    let mut should_send_hb = false;
+                    {
+                        let mut last = LAST_HB.lock().await;
+                        let now = Instant::now();
+                        if last
+                            .map(|t| now.duration_since(t) > Duration::from_secs(HEARTBEAT_INTERVAL_SECS))
+                            .unwrap_or(true)
+                        {
+                            // update last heartbeat timestamp
+                            *last = Some(now);
+                            should_send_hb = true;
+                        }
+                        // `last` guard will be dropped here at scope end before awaiting further
+                    }
+
+                    if should_send_hb {
+                        // Compose heartbeat event
+                        let hb = json!({
+                            "service": "reasoner",
+                            "message": "heartbeat",
+                            "timestamp": Utc::now().to_rfc3339()
+                        });
+
+                        if let Err(e) = publish_with_retry(&ctrl, BusMessage::CognitiveEvent { event: hb }).await {
+                            warn!(error = %e, "Failed to publish reasoner heartbeat");
+                        }
+
+                        // Check aggregated stats and issue control if needed
+                        let maybe_control = {
+                            let s = stats.lock().await;
+                            let rate = s.failure_rate();
+                            if rate > 0.20 && s.executions_total >= 5 {
+                                // If failure rate >20% and we have at least 5 executions, trigger replanning
+                                let summary = s.summary();
+                                let metadata = Some(json!({
+                                    "reason": format!("High failure rate {:.2}%", rate * 100.0),
+                                    "failure_rate": rate,
+                                    "timestamp": Utc::now().to_rfc3339(),
+                                    "summary": summary
+                                }));
+                                Some((json!({"cmd": "replan"}), metadata))
+                            } else {
+                                None
+                            }
+                        };
+
+                        if let Some((cmd, metadata)) = maybe_control {
+                            let control_msg = BusMessage::Control {
+                                    command: cmd.to_string(),
+                                metadata,
+                            };
+                            if let Err(e) = publish_with_retry(&ctrl, control_msg).await {
+                                error!(error = %e, "Failed to publish control message from reasoner");
+                            } else {
+                                info!("📢 Reasoner requested replanning due to high failure rate");
+                            }
                         }
                     }
                 }
@@ -100,40 +189,59 @@ async fn main() -> Result<()> {
     }
 
     info!("✅ Reasoner handler registered");
-
-    // Publish a small startup event (optional)
-    let startup_evt = json!({
+    // Broadcast a startup cognitive event
+    let startup = json!({
+        "service": "reasoner",
         "message": "Reasoner service online",
-        "app": settings.app_name,
+        "timestamp": Utc::now().to_rfc3339()
     });
-    let _ = controller
-        .publish(BusMessage::CognitiveEvent { event: startup_evt })
-        .await;
+
+    controller
+        .publish(BusMessage::CognitiveEvent { event: startup })
+        .await
+        .ok();
 
     info!("🟢 Reasoner Service running — press Ctrl+C to stop.");
 
-    // Keep running until Ctrl+C, periodically emit heartbeat events.
+    // Simple service loop: periodic cognitive events and graceful shutdown on Ctrl+C
     loop {
         tokio::select! {
             _ = tokio::signal::ctrl_c() => {
                 info!("🛑 Ctrl+C received — shutting down Reasoner Service");
                 break;
             }
-            _ = sleep(Duration::from_secs(10)) => {
-                // heartbeat
-                let hb = json!({
-                    "message": "Reasoner heartbeat",
-                    "ts": chrono::Utc::now().to_rfc3339(),
-                    "service": "reasoner"
+            _ = sleep(Duration::from_secs(HEARTBEAT_INTERVAL_SECS)) => {
+                // periodic internal thinking event (non-blocking publish)
+                let evt = json!({
+                    "service": "reasoner",
+                    "message": "thinking...",
+                    "timestamp": Utc::now().to_rfc3339()
                 });
-                let _ = controller.publish(BusMessage::CognitiveEvent { event: hb }).await;
+                let _ = controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
             }
         }
     }
 
-    // shutdown bus gracefully
+    // Shutdown
     controller.shutdown().await;
-
     info!("✔ Reasoner Service stopped cleanly");
     Ok(())
+}
+
+/// Try to publish up to N times with small delays. Returns Err on final failure.
+async fn publish_with_retry(ctrl: &BusController, msg: BusMessage) -> anyhow::Result<()> {
+    for attempt in 0..PUBLISH_RETRIES {
+        match ctrl.publish(msg.clone()).await {
+            Ok(_) => return Ok(()),
+            Err(e) => {
+                if attempt + 1 >= PUBLISH_RETRIES {
+                    return Err(anyhow::anyhow!("publish failed after retries: {}", e));
+                } else {
+                    // small backoff
+                    sleep(Duration::from_millis(PUBLISH_RETRY_DELAY_MS)).await;
+                }
+            }
+        }
+    }
+    Err(anyhow::anyhow!("unreachable publish_with_retry path"))
 }

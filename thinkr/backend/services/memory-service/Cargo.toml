@@ -6,8 +6,8 @@ publish = false
 
 [dependencies]
 # Workspace crates
-common = { path = "../common", version = "0.1.0" }
-neuralbus = { path = "../neuralbus", version = "0.1.0" }
+common = { path = "../../common", version = "0.1.0" }
+neuralbus = { path = "../../neuralbus", version = "0.1.0" }
 
 # Libraries
 tokio = { version = "1.47.1", features = ["full"] }
