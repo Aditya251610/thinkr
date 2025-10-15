@@ -7,49 +7,148 @@ Cargo.lock
 **/Cargo.lock
 
 # Environment and secrets
-**/deployment/env/dev.env
-**/deployment/env/prod.env
-**/deployment/env/staging.env
-
-# dotenv files
 .env
 **/.env
 **/.env.*
+**/deployment/env/*.env
 !**/.env.example
 
-# VSCode settings
-.vscode/
-
-# OS generated files
-.DS_Store
-Thumbs.db
+# Database files
+*.db
+*.sqlite
+*.sqlite3
 
 # Logs
 *.log
+logs/
+**/logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
 
 # Python cache (if any)
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 
-# Node modules (if any)
+# Node.js (if any)
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
 
-# Misc
-*.swp
-*.swo
+# Docker volumes and data
+docker-data/
+postgres_data/
+qdrant_data/
+redis_data/
 
-# Ignore local scripts output
-scripts/*.log
-
-# Ignore Helm chart local values
-**/helm/values.yaml
-
-# Ignore Terraform state
-**/terraform/*.tfstate
-**/terraform/*.tfstate.backup
-
-# Ignore Kubernetes secrets
+# Kubernetes secrets
 **/k8s/secrets/
 
-# Ignore CI/CD temp files
+# Helm local values
+**/helm/values.yaml
+
+# Terraform state and variables
+**/terraform/*.tfstate
+**/terraform/*.tfstate.backup
+**/terraform/.terraform/
+**/terraform/terraform.tfstate*
+
+# CI/CD temp files
 ci-cd/scripts/*.log
+scripts/*.log
+
+# Database migrations (if sensitive)
+# deployment/migrations/*.sql (uncomment if migrations contain sensitive data)
+
+# API keys and secrets
+**/*key*
+**/*secret*
+**/*token*
+**/*credential*
+**/secrets/
+
+# SSL/TLS certificates and keys
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.cer
+*.jks
+
+# SSH keys
+id_*
+*.pub
+.ssh/
+
+# Database dumps and backups
+*.sql.gz
+*.sql.bz2
+*.dump
+*.backup
+
+# Configuration files with sensitive data
+**/config/production.*
+**/config/prod.*
+**/settings/production.*
+**/settings/prod.*
+
+# Coverage reports
+coverage/
+*.profraw
+
+# Rust specific
+**/*.rs.bk
+rustc-ice-*.txt
+
+# Cargo registry and git cache
+.cargo/
+**/vendor/
+
+# Cloud provider credentials
+.aws/
+.gcp/
+.azure/
+**/.aws/
+**/credentials
+**/credentials.json
+**/service-account.json
+
+# Docker
+.dockerignore
+Dockerfile.*.tmp
+
+# Local development overrides
+**/*.local
+**/*.dev

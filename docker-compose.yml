@@ -1,0 +1,156 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: thinkr
+      POSTGRES_USER: thinkr
+      POSTGRES_PASSWORD: thinkr
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  api-gateway:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/api-gateway.Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - QDRANT_URL=http://qdrant:6333
+      - REDIS_URL=redis://redis:6379
+      - AUTH_SERVICE_URL=http://auth-service:4000
+    depends_on:
+      - postgres
+      - qdrant
+      - redis
+      - auth-service
+
+  auth-service:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/auth-service.Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  kernel-service:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/kernel-service.Dockerfile
+    ports:
+      - "4200:4200"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  monitor-service:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/monitor-service.Dockerfile
+    ports:
+      - "4100:4100"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  reasoner-service:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/reasoner-service.Dockerfile
+    ports:
+      - "4400:4400"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  memory-service:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/memory-service.Dockerfile
+    ports:
+      - "4150:4150"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - QDRANT_URL=http://qdrant:6333
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - qdrant
+      - redis
+
+  planner-service:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/planner-service.Dockerfile
+    ports:
+      - "4300:4300"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  executor-service:
+    build:
+      context: thinkr
+      dockerfile: deployment/docker/executor-service.Dockerfile
+    ports:
+      - "4500:4500"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  agent-service:
+    build:
+      context: .
+      dockerfile: deployment/docker/agent-service.Dockerfile
+    ports:
+      - "4700:4700"
+    environment:
+      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  redis_data:

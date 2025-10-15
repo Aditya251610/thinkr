@@ -13,6 +13,7 @@ use std::time::Duration;
 use std::net::SocketAddr;
 use tokio::signal;
 use tracing::{error, info, warn};
+use chrono;
 use common::{config::Settings, utils::logger::init_logger};
 use neuralbus::{BusConfig, BusController};
 use neuralbus::handler::register_default_handlers;
@@ -56,8 +57,22 @@ async fn main() -> anyhow::Result<()> {
         }
     });
 
-    // 6️⃣ Listen for shutdown signals (Ctrl+C, SIGTERM)
+    // 6️⃣ Heartbeat Loop
     info!("🧩 Thinkr Kernel running — press Ctrl+C to stop.");
+    let heartbeat_controller = controller.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_secs(15)).await;
+            let evt = serde_json::json!({
+                "message": "Kernel heartbeat",
+                "service": "kernel",
+                "timestamp": chrono::Utc::now().to_rfc3339()
+            });
+            let _ = heartbeat_controller.publish(neuralbus::BusMessage::CognitiveEvent { event: evt }).await;
+        }
+    });
+
+    // 7️⃣ Listen for shutdown signals (Ctrl+C, SIGTERM)
     signal::ctrl_c().await.expect("Failed to listen for Ctrl+C");
 
     warn!("🧩 Shutting down Thinkr Kernel gracefully...");

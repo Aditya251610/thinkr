@@ -65,18 +65,6 @@ async fn main() -> Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
-        // --- Step 1.5: Start Axum HTTP server ---
-        let http_port = settings.port;
-        tokio::spawn(async move {
-            let app = http::build_http_routes();
-            let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
-            axum::serve(
-                tokio::net::TcpListener::bind(addr).await.unwrap(),
-                app,
-            )
-            .await
-            .unwrap();
-        });
     // Start bus controller
     let controller = BusController::start(BusConfig {
         inbound_capacity: 1024,
@@ -88,6 +76,20 @@ async fn main() -> Result<()> {
 
     // Shared stats (wrapped in an Arc<Mutex<_>> to share with handlers)
     let stats = Arc::new(TokioMutex::new(ReasonerStats::default()));
+
+    // --- Step 1.5: Start Axum HTTP server ---
+    let http_port = settings.port;
+    let stats_for_http = stats.clone();
+    tokio::spawn(async move {
+        let app = http::build_http_routes(stats_for_http);
+        let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
+        axum::serve(
+            tokio::net::TcpListener::bind(addr).await.unwrap(),
+            app,
+        )
+        .await
+        .unwrap();
+    });
 
     // Spawn an observer handler that watches bus messages and occasionally emits control signals
     {

@@ -1,4 +1,4 @@
-app_name = "Thinkr NeuralBus Dev"
+app_name = "Kernel Service"
 environment = "development"
-port = 3000
+port = 4200
 log_level = "debug"

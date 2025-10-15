@@ -19,7 +19,7 @@ resolver = "2"
 tokio = { version = "1.47.1", features = ["full"] }
 reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
 redis = { version = "0.25", features = ["tokio-comp"] }
-sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "json", "uuid"] }
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "json", "uuid", "chrono"] }
 uuid = "1.18.1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }

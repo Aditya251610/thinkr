@@ -29,19 +29,6 @@ async fn main() -> Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
-    // --- Step 1.5: Start Axum HTTP server ---
-    let http_port = settings.port;
-    tokio::spawn(async move {
-        let app = http::build_http_routes();
-        let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
-        axum::serve(
-            tokio::net::TcpListener::bind(addr).await.unwrap(),
-            app,
-        )
-        .await
-        .unwrap();
-    });
-
     // --- Step 2: Start NeuralBus controller ---
     let controller = BusController::start(BusConfig {
         inbound_capacity: 1024,
@@ -53,6 +40,20 @@ async fn main() -> Result<()> {
 
     // Shared state for service heartbeats
     let service_state: ServiceMap = Arc::new(Mutex::new(HashMap::new()));
+
+    // --- Step 1.5: Start Axum HTTP server ---
+    let http_port = settings.port;
+    let service_state_for_http = service_state.clone();
+    tokio::spawn(async move {
+        let app = http::build_http_routes(service_state_for_http);
+        let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
+        axum::serve(
+            tokio::net::TcpListener::bind(addr).await.unwrap(),
+            app,
+        )
+        .await
+        .unwrap();
+    });
 
     // --- Step 3: Subscribe to Cognitive Events ---
     {
@@ -131,6 +132,20 @@ async fn main() -> Result<()> {
                     error!(error = %e, "Failed to publish service offline alert");
                 }
             }
+        }
+    });
+
+    // Heartbeat loop
+    let heartbeat_controller = controller.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_secs(15)).await;
+            let evt = json!({
+                "message": "Monitor heartbeat",
+                "service": "monitor",
+                "timestamp": Utc::now().to_rfc3339()
+            });
+            let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
         }
     });
 

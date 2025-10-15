@@ -2,7 +2,8 @@ use axum::{Router, routing::post};
 use tower_http::cors::CorsLayer;
 use tracing::info;
 use dotenvy::dotenv;
-use sqlx::PgPool;
+use chrono;
+
 use neuralbus::{BusConfig, BusController, BusMessage};
 use serde_json::json;
 
@@ -16,7 +17,7 @@ mod routes;
 async fn main() -> anyhow::Result<()> {
     dotenv().ok();
     tracing_subscriber::fmt().init();
-    let pool = PgPool::connect(&std::env::var("DATABASE_URL")?).await?;
+    let pool = db::init_db(&std::env::var("DATABASE_URL")?).await?;
     // Start in-process BusController so auth-service can publish/observe events
     let controller = BusController::start(BusConfig::default()).await?;
     // spawn a minimal handler to receive Control messages (no-op)
@@ -26,6 +27,20 @@ async fn main() -> anyhow::Result<()> {
     // Publish startup CognitiveEvent
     let _ = controller.publish(BusMessage::CognitiveEvent { event: json!({"service":"auth","message":"auth started"}) }).await;
     info!("🔐 Auth Service starting on port 4000...");
+
+    // Heartbeat loop
+    let heartbeat_controller = controller.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(std::time::Duration::from_secs(15)).await;
+            let evt = json!({
+                "message": "Auth heartbeat",
+                "service": "auth",
+                "timestamp": chrono::Utc::now().to_rfc3339()
+            });
+            let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
+        }
+    });
 
     let app = Router::new()
         .route("/auth/generate", post(routes::generate::generate_key))

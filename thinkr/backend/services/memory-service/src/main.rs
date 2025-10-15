@@ -9,7 +9,7 @@ use tokio::{
 use tracing::{error, info};
 
 use dotenvy::dotenv;
-use sqlx::PgPool;
+use sqlx::{PgPool, postgres::PgPoolOptions, Row};
 
 use common::config::Settings;
 use common::utils::logger;
@@ -19,6 +19,17 @@ use neuralbus::{BusConfig, BusController, BusMessage};
 mod http;
 mod state;
 use state::AppState;
+
+fn generate_embedding(text: &str) -> Vec<f64> {
+    // Simple hash-based embedding for demonstration
+    // In production, use a real embedding model
+    use std::collections::hash_map::DefaultHasher;
+    use std::hash::{Hash, Hasher};
+    let mut hasher = DefaultHasher::new();
+    text.hash(&mut hasher);
+    let hash = hasher.finish();
+    (0..384).map(|i| ((hash.wrapping_mul(i as u64 + 1)) % 10000) as f64 / 10000.0).collect()
+}
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -37,7 +48,10 @@ async fn main() -> Result<()> {
             info!("No DATABASE_URL provided, running with file-only persistence");
             None
         } else {
-            match PgPool::connect(&database_url).await {
+            match PgPoolOptions::new()
+                .max_connections(5)
+                .acquire_timeout(std::time::Duration::from_secs(60))
+                .connect(&database_url).await {
                 Ok(p) => {
                     info!("Connected to Postgres at {}", database_url);
                     // Ensure table exists
@@ -143,10 +157,12 @@ async fn main() -> Result<()> {
         let file_path = file_path.clone();
         let controller = bus.clone();
         let pool = pool.clone();
+        let vector_store_clone = vector_store.clone();
         controller
             .spawn_handler("memory-service", move |msg_arc| {
                 let file_path = file_path.clone();
                 let pool = pool.clone();
+                let vector_store = vector_store_clone.clone();
                 async move {
                     // Deserialize message type + payload for storage
                     let (event_type, payload) = match &*msg_arc {
@@ -173,18 +189,41 @@ async fn main() -> Result<()> {
                     };
 
                     // Try DB insert if pool is available
-                    if let Some(pool) = &pool {
-                        if let Err(e) = sqlx::query(
-                            "INSERT INTO memory_events (event_type, payload) VALUES ($1, $2)",
+                    let event_id = if let Some(pool) = &pool {
+                        match sqlx::query(
+                            "INSERT INTO memory_events (event_type, payload) VALUES ($1, $2) RETURNING id",
                         )
                         .bind(&event_type)
                         .bind(serde_json::to_value(&payload).unwrap())
-                        .execute(pool)
+                        .fetch_one(pool)
                         .await
                         {
-                            error!(error = %e, "Failed to insert memory event into Postgres");
+                            Ok(row) => {
+                                let id: sqlx::types::Uuid = row.try_get("id").unwrap();
+                                Some(id)
+                            }
+                            Err(e) => {
+                                error!(error = %e, "Failed to insert memory event into Postgres");
+                                None
+                            }
                         }
                     } else {
+                        None
+                    };
+
+                    // Generate embedding and upsert to vector store if available
+                    if let Some(vec_store) = &vector_store {
+                        if let Some(id) = event_id {
+                            let text = serde_json::to_string(&payload).unwrap();
+                            let embedding = generate_embedding(&text);
+                            if let Err(e) = vec_store.upsert("memory", &id.to_string(), &embedding, &payload).await {
+                                error!(error = %e, "Failed to upsert embedding");
+                            }
+                        }
+                    }
+
+                    // Fallback to file if no DB
+                    if pool.is_none() {
                         // Append to file fallback
                         let serialized = json!({
                             "timestamp": chrono::Utc::now().to_rfc3339(),

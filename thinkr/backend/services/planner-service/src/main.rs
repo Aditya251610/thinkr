@@ -2,6 +2,7 @@ use anyhow::Context;
 use serde_json::json;
 use std::{time::Duration, net::SocketAddr};
 use tracing::{error, info};
+use chrono;
 // use axum::server::Server; // Not needed with axum::serve pattern
 
 use neuralbus::{BusConfig, BusController, BusMessage};
@@ -11,7 +12,7 @@ use common::utils::init_logger;
 mod http;
 
 use dotenvy::dotenv;
-use sqlx::PgPool;
+use sqlx::{PgPool, postgres::PgPoolOptions};
 
 /// Simulated planning: break a goal into tasks.
 fn decompose_goal_to_tasks(title: &str) -> Vec<String> {
@@ -157,7 +158,10 @@ async fn main() -> anyhow::Result<()> {
     let pool = if database_url.is_empty() {
         None
     } else {
-        match PgPool::connect(&database_url).await {
+        match PgPoolOptions::new()
+            .max_connections(5)
+            .acquire_timeout(std::time::Duration::from_secs(60))
+            .connect(&database_url).await {
             Ok(p) => {
                 // ensure tables
                 if let Err(e) = sqlx::query(r#"
@@ -194,6 +198,20 @@ async fn main() -> anyhow::Result<()> {
 
     // Register planner handlers
     register_planner_handlers(&controller, pool.clone()).await;
+
+    // Heartbeat loop
+    let heartbeat_controller = controller.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_secs(15)).await;
+            let evt = json!({
+                "message": "Planner heartbeat",
+                "service": "planner",
+                "timestamp": chrono::Utc::now().to_rfc3339()
+            });
+            let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
+        }
+    });
 
     // Build Axum HTTP server
     let router = http::build_http_routes(controller.clone());

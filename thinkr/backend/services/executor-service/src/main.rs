@@ -4,6 +4,7 @@ use anyhow::Context;
 use serde_json::json;
 use tokio::time::sleep;
 use tracing::{error, info};
+use chrono;
 
 use common::config::Settings;
 use neuralbus::{BusConfig, BusController, BusMessage};
@@ -11,7 +12,7 @@ use neuralbus::redis_transport::RedisTransport;
 use reqwest::Client;
 mod http;
 use dotenvy::dotenv;
-use sqlx::PgPool;
+use sqlx::{PgPool, postgres::PgPoolOptions};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -44,7 +45,10 @@ async fn main() -> anyhow::Result<()> {
     let pool = if database_url.is_empty() {
         None
     } else {
-        match PgPool::connect(&database_url).await {
+        match PgPoolOptions::new()
+            .max_connections(5)
+            .acquire_timeout(std::time::Duration::from_secs(60))
+            .connect(&database_url).await {
             Ok(p) => {
                 // ensure executions table exists
                 if let Err(e) = sqlx::query(
@@ -212,6 +216,20 @@ async fn main() -> anyhow::Result<()> {
     {
         error!(error = %e, "Failed to publish startup CognitiveEvent");
     }
+
+    // Heartbeat loop
+    let heartbeat_controller = controller.clone();
+    tokio::spawn(async move {
+        loop {
+            sleep(Duration::from_secs(15)).await;
+            let evt = json!({
+                "message": "Executor heartbeat",
+                "service": "executor",
+                "timestamp": chrono::Utc::now().to_rfc3339()
+            });
+            let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
+        }
+    });
 
     tokio::select! {
         _ = tokio::signal::ctrl_c() => {

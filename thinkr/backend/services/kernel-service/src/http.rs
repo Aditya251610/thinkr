@@ -1,8 +1,9 @@
-use axum::{routing::{get, post}, Router, Json};
+use axum::{Router, routing::{get, post}, Json, extract::State};
 use serde::Deserialize;
 use serde_json::json;
 use neuralbus::{BusController, BusMessage};
 use tracing::error;
+use reqwest::Client;
 
 #[derive(Deserialize)]
 pub struct StartGoalRequest {
@@ -12,9 +13,11 @@ pub struct StartGoalRequest {
 
 pub fn build_http_routes(controller: BusController) -> Router {
     let ctrl = controller.clone();
+    let client = Client::new();
     Router::new()
         .route("/health", get(|| async { "🧠 Kernel Service healthy" }))
         .route("/start-goal", post({
+            let ctrl = ctrl.clone();
             move |Json(req): Json<StartGoalRequest>| {
                 let ctrl = ctrl.clone();
                 async move {
@@ -37,4 +40,21 @@ pub fn build_http_routes(controller: BusController) -> Router {
                 }
             }
         }))
+        .route("/status", get({
+            let client = client.clone();
+            move || async move {
+                // Query Monitor service for overall health
+                match client.get("http://localhost:4100/health").send().await {
+                    Ok(resp) if resp.status().is_success() => {
+                        match resp.json::<serde_json::Value>().await {
+                            Ok(data) => Json(data),
+                            Err(e) => Json(json!({ "error": format!("Failed to parse monitor response: {}", e) })),
+                        }
+                    }
+                    Ok(resp) => Json(json!({ "error": format!("Monitor service error: {}", resp.status()) })),
+                    Err(e) => Json(json!({ "error": format!("Failed to contact monitor: {}", e) })),
+                }
+            }
+        }))
+        .layer(tower_http::cors::CorsLayer::permissive())
 }

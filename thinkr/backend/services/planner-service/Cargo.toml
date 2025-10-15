@@ -19,3 +19,4 @@ dotenvy = "0.15"
 reqwest = { workspace = true, features = ["json", "rustls-tls"] }
 sqlx = { workspace = true, features = ["runtime-tokio-native-tls", "postgres", "json"] }
 serde = { workspace = true, features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
