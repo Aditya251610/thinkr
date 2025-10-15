@@ -4,6 +4,7 @@ use common::config::Settings;
 use common::utils::logger;
 use neuralbus::{BusConfig, BusController, BusMessage};
 use once_cell::sync::Lazy;
+mod http;
 use serde_json::{json, Value};
 use std::sync::Arc;
 use tokio::time::{sleep, Duration, Instant};
@@ -64,6 +65,18 @@ async fn main() -> Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
+        // --- Step 1.5: Start Axum HTTP server ---
+        let http_port = settings.port;
+        tokio::spawn(async move {
+            let app = http::build_http_routes();
+            let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
+            axum::serve(
+                tokio::net::TcpListener::bind(addr).await.unwrap(),
+                app,
+            )
+            .await
+            .unwrap();
+        });
     // Start bus controller
     let controller = BusController::start(BusConfig {
         inbound_capacity: 1024,
@@ -120,6 +133,22 @@ async fn main() -> Result<()> {
                         }
                         BusMessage::GoalUpdate { goal_id, .. } => {
                             info!(%goal_id, "🧠 Reasoner observed GoalUpdate");
+                        }
+                        BusMessage::Control { command, metadata } => {
+                            info!(?command, ?metadata, "🧠 Reasoner received control command");
+                            if command == "replan" {
+                                // Trigger replanning logic, e.g., publish a new goal or adjust strategy
+                                let replan_msg = BusMessage::CognitiveEvent {
+                                    event: json!({
+                                        "service": "reasoner",
+                                        "message": "Replanning initiated due to control command",
+                                        "metadata": metadata
+                                    }),
+                                };
+                                if let Err(e) = publish_with_retry(&ctrl, replan_msg).await {
+                                    error!(error = %e, "Failed to publish replan event");
+                                }
+                            }
                         }
                         _ => {}
                     }

@@ -1,6 +1,6 @@
 use anyhow::Result;
 use serde_json::json;
-use std::{fs, path::PathBuf, sync::Arc};
+use std::{fs, path::PathBuf};
 use tokio::{
     fs::OpenOptions,
     io::AsyncWriteExt,
@@ -8,9 +8,17 @@ use tokio::{
 };
 use tracing::{error, info};
 
+use dotenvy::dotenv;
+use sqlx::PgPool;
+
 use common::config::Settings;
 use common::utils::logger;
+use common::qdrant::QdrantClient;
+use common::vector_store::QdrantStore;
 use neuralbus::{BusConfig, BusController, BusMessage};
+mod http;
+mod state;
+use state::AppState;
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -21,6 +29,62 @@ async fn main() -> Result<()> {
         "🧠 Memory Service starting: app_name={} env={} port={}",
         settings.app_name, settings.environment, settings.port
     );
+
+        // --- Step 1.5: Connect to Postgres (optional) ---
+        dotenv().ok();
+        let database_url = std::env::var("DATABASE_URL").unwrap_or_default();
+        let pool = if database_url.is_empty() {
+            info!("No DATABASE_URL provided, running with file-only persistence");
+            None
+        } else {
+            match PgPool::connect(&database_url).await {
+                Ok(p) => {
+                    info!("Connected to Postgres at {}", database_url);
+                    // Ensure table exists
+                    if let Err(e) = sqlx::query(
+                        "CREATE TABLE IF NOT EXISTS memory_events (
+                            id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                            created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                            event_type TEXT NOT NULL,
+                            payload JSONB NOT NULL
+                        )",
+                    )
+                    .execute(&p)
+                    .await
+                    {
+                        error!(error = %e, "Failed to create memory_events table");
+                    }
+                    Some(p)
+                }
+                Err(e) => {
+                    error!(error = %e, "Failed to connect to Postgres (DATABASE_URL={})", database_url);
+                    None
+                }
+            }
+        };
+
+        // --- Step 1.5: Start Axum HTTP server ---
+        let http_port = settings.port;
+        // Prepare optional Qdrant vector store
+        let qdrant_url = std::env::var("QDRANT_URL").unwrap_or_default();
+        let qdrant_key = std::env::var("QDRANT_API_KEY").ok();
+        let vector_store = if qdrant_url.is_empty() {
+            None
+        } else {
+            let client = if let Some(k) = qdrant_key.as_deref() { QdrantClient::with_key(&qdrant_url, Some(k)) } else { QdrantClient::new(&qdrant_url) };
+            Some(std::sync::Arc::new(QdrantStore::new(client)) as std::sync::Arc<dyn common::vector_store::VectorStore>)
+        };
+
+        let pool_state = pool.clone();
+        let app_state = AppState::new(pool_state.clone(), vector_store.clone());
+        tokio::spawn(async move {
+            let router = http::build_http_routes();
+            let app = router.with_state(app_state);
+            let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
+            axum::serve(tokio::net::TcpListener::bind(addr).await.unwrap(), app)
+                .await
+                .unwrap();
+        });
 
     // --- Step 2: Setup local data directory ---
     let data_dir = PathBuf::from("data/memory");
@@ -35,6 +99,36 @@ async fn main() -> Result<()> {
         info!("📝 Initialized empty memory log file");
     }
 
+    // --- Step 2.5: Connect to Postgres (optional) ---
+    dotenv().ok();
+    let database_url = std::env::var("DATABASE_URL").unwrap_or_default();
+    let pool = if database_url.is_empty() {
+        info!("No DATABASE_URL provided, running with file-only persistence");
+        None
+    } else {
+        match PgPool::connect(&database_url).await {
+            Ok(p) => {
+                info!("Connected to Postgres at {}", database_url);
+                // Ensure table exists
+                if let Err(e) = sqlx::query(r#"
+                    CREATE TABLE IF NOT EXISTS memory_events (
+                        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                        created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                        event_type TEXT NOT NULL,
+                        payload JSONB NOT NULL
+                    )
+                "#).execute(&p).await {
+                    error!(error = %e, "Failed to create memory_events table");
+                }
+                Some(p)
+            }
+            Err(e) => {
+                error!(error = %e, "Failed to connect to Postgres (DATABASE_URL={})", database_url);
+                None
+            }
+        }
+    };
+
     // --- Step 3: Start Bus Controller ---
     let bus = BusController::start(BusConfig {
         inbound_capacity: 1024,
@@ -48,55 +142,59 @@ async fn main() -> Result<()> {
     {
         let file_path = file_path.clone();
         let controller = bus.clone();
+        let pool = pool.clone();
         controller
             .spawn_handler("memory-service", move |msg_arc| {
                 let file_path = file_path.clone();
+                let pool = pool.clone();
                 async move {
                     // Deserialize message type + payload for storage
-                    let serialized = match &*msg_arc {
-                        BusMessage::GoalSubmitted { goal_id, payload } => {
-                            json!({
-                                "timestamp": chrono::Utc::now().to_rfc3339(),
-                                "type": "GoalSubmitted",
-                                "goal_id": goal_id,
-                                "payload": payload
-                            })
-                        }
-                        BusMessage::GoalUpdate { goal_id, payload } => {
-                            json!({
-                                "timestamp": chrono::Utc::now().to_rfc3339(),
-                                "type": "GoalUpdate",
-                                "goal_id": goal_id,
-                                "payload": payload
-                            })
-                        }
-                        BusMessage::ExecutionResult { result } => {
-                            json!({
-                                "timestamp": chrono::Utc::now().to_rfc3339(),
-                                "type": "ExecutionResult",
-                                "result": result
-                            })
-                        }
-                        BusMessage::CognitiveEvent { event } => {
-                            json!({
-                                "timestamp": chrono::Utc::now().to_rfc3339(),
-                                "type": "CognitiveEvent",
-                                "event": event
-                            })
-                        }
-                        BusMessage::Control { command, metadata } => {
-                            json!({
-                                "timestamp": chrono::Utc::now().to_rfc3339(),
-                                "type": "Control",
-                                "command": command,
-                                "metadata": metadata
-                            })
-                        }
+                    let (event_type, payload) = match &*msg_arc {
+                        BusMessage::GoalSubmitted { goal_id, payload } => (
+                            "GoalSubmitted".to_string(),
+                            json!({ "goal_id": goal_id, "payload": payload }),
+                        ),
+                        BusMessage::GoalUpdate { goal_id, payload } => (
+                            "GoalUpdate".to_string(),
+                            json!({ "goal_id": goal_id, "payload": payload }),
+                        ),
+                        BusMessage::ExecutionResult { result } => (
+                            "ExecutionResult".to_string(),
+                            json!({ "result": result }),
+                        ),
+                        BusMessage::CognitiveEvent { event } => (
+                            "CognitiveEvent".to_string(),
+                            json!({ "event": event }),
+                        ),
+                        BusMessage::Control { command, metadata } => (
+                            "Control".to_string(),
+                            json!({ "command": command, "metadata": metadata }),
+                        ),
                     };
 
-                    // Append to file
-                    if let Err(e) = append_json_line(&file_path, &serialized).await {
-                        error!(error = %e, "Failed to append message to memory file");
+                    // Try DB insert if pool is available
+                    if let Some(pool) = &pool {
+                        if let Err(e) = sqlx::query(
+                            "INSERT INTO memory_events (event_type, payload) VALUES ($1, $2)",
+                        )
+                        .bind(&event_type)
+                        .bind(serde_json::to_value(&payload).unwrap())
+                        .execute(pool)
+                        .await
+                        {
+                            error!(error = %e, "Failed to insert memory event into Postgres");
+                        }
+                    } else {
+                        // Append to file fallback
+                        let serialized = json!({
+                            "timestamp": chrono::Utc::now().to_rfc3339(),
+                            "type": event_type,
+                            "payload": payload
+                        });
+
+                        if let Err(e) = append_json_line(&file_path, &serialized).await {
+                            error!(error = %e, "Failed to append message to memory file");
+                        }
                     }
                 }
             })

@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use uuid::Uuid;
 use chrono::{DateTime, Utc};
 use serde::{Serialize, Deserialize};
-use tracing::{info, warn, error};
+use tracing::{info, warn};
 
 /// Represents the type/category of the goal (AI-driven context)
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]

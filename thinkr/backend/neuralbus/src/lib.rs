@@ -15,6 +15,8 @@ use tracing::{error, info, instrument};
 pub mod bus;
 pub use bus::{BusConfig, BusMessage, NeuralBus};
 pub mod handler;
+#[cfg(feature = "redis-transport")]
+pub mod redis_transport;
 
 /// The BusController wraps `NeuralBus` for ergonomic API use.
 /// It manages handler spawning, message publishing, and graceful shutdown.

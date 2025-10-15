@@ -1,0 +1,4 @@
+app_name = "Monitor Service"
+environment = "development"
+port = 4100
+log_level = "debug"

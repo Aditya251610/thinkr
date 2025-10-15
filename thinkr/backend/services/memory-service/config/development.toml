@@ -1,0 +1,4 @@
+app_name = "Memory Service"
+environment = "development"
+port = 4150
+log_level = "debug"

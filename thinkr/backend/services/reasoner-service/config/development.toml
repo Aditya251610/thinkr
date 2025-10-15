@@ -1,0 +1,4 @@
+app_name = "Reasoner Service"
+environment = "development"
+port = 4400
+log_level = "debug"

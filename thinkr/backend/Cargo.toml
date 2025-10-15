@@ -13,3 +13,21 @@ members = [
     "neuralbus"
 ]
 resolver = "2"
+
+[workspace.dependencies]
+# Core runtime and libraries pinned for the workspace
+tokio = { version = "1.47.1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+redis = { version = "0.25", features = ["tokio-comp"] }
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "json", "uuid"] }
+uuid = "1.18.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = 3

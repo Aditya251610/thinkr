@@ -1,0 +1,4 @@
+app_name = "Planner Service"
+environment = "development"
+port = 4300
+log_level = "debug"

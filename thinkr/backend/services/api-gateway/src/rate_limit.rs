@@ -12,9 +12,8 @@ static RATE: Lazy<DashMap<String, Limit>> = Lazy::new(DashMap::new);
 
 // Defaults: 60 req/min per key in-memory — auth-service enforces DB limits too.
 const WINDOW: Duration = Duration::from_secs(60);
-const MAX_PER_WINDOW: u64 = 600; // generous local cap (auth-service request_limit stronger)
 
-pub fn check_rate_limit(key: &str) -> bool {
+pub fn check_rate_limit(key: &str, max_per_minute: u64) -> bool {
     let now = Instant::now();
     let mut entry = RATE.entry(key.to_string()).or_insert(Limit {
         count: 0,
@@ -26,7 +25,7 @@ pub fn check_rate_limit(key: &str) -> bool {
         entry.window_start = now;
     }
 
-    if entry.count >= MAX_PER_WINDOW {
+    if entry.count >= max_per_minute {
         false
     } else {
         entry.count += 1;

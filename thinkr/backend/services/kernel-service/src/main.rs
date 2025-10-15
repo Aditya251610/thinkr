@@ -10,11 +10,13 @@
 //! - Listen for shutdown signals and gracefully terminate
 
 use std::time::Duration;
+use std::net::SocketAddr;
 use tokio::signal;
 use tracing::{error, info, warn};
 use common::{config::Settings, utils::logger::init_logger};
 use neuralbus::{BusConfig, BusController};
 use neuralbus::handler::register_default_handlers;
+mod http;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -42,10 +44,17 @@ async fn main() -> anyhow::Result<()> {
     register_default_handlers(&controller).await;
     info!("✅ Default handlers registered");
 
-    // 5️⃣ Simulate startup of other background services
-    let planner = tokio::spawn(run_planner_service(controller.clone()));
-    let executor = tokio::spawn(run_executor_service(controller.clone()));
-    let monitor = tokio::spawn(run_monitor_service(controller.clone()));
+    // 5️⃣ Spawn Axum HTTP server for /start-goal and /health endpoints
+    let http_controller = controller.clone();
+    let http_settings = settings.clone();
+    let http_handle = tokio::spawn(async move {
+        let app = http::build_http_routes(http_controller);
+        let addr = SocketAddr::from(([0, 0, 0, 0], http_settings.port));
+        info!("🧠 Kernel HTTP API listening on {}", addr);
+        if let Err(e) = axum::serve(tokio::net::TcpListener::bind(addr).await.unwrap(), app).await {
+            error!("Kernel HTTP server error: {}", e);
+        }
+    });
 
     // 6️⃣ Listen for shutdown signals (Ctrl+C, SIGTERM)
     info!("🧩 Thinkr Kernel running — press Ctrl+C to stop.");
@@ -54,8 +63,8 @@ async fn main() -> anyhow::Result<()> {
     warn!("🧩 Shutting down Thinkr Kernel gracefully...");
     controller.shutdown().await;
 
-    // Wait for background services to stop
-    let _ = tokio::join!(planner, executor, monitor);
+    // Wait for HTTP server to stop
+    let _ = http_handle.await;
     info!("🧹 Kernel shutdown complete. Goodbye 👋");
 
     Ok(())

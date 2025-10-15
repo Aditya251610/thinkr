@@ -8,6 +8,7 @@ use tracing::{error, info, warn};
 
 use common::{config::Settings, utils::logger};
 use neuralbus::{BusConfig, BusController, BusMessage};
+mod http;
 
 /// Time window before considering a service as offline.
 const HEARTBEAT_TIMEOUT_SECS: i64 = 60;
@@ -27,6 +28,19 @@ async fn main() -> Result<()> {
         "🩺 Monitor Service starting: app_name={} env={} port={}",
         settings.app_name, settings.environment, settings.port
     );
+
+    // --- Step 1.5: Start Axum HTTP server ---
+    let http_port = settings.port;
+    tokio::spawn(async move {
+        let app = http::build_http_routes();
+        let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
+        axum::serve(
+            tokio::net::TcpListener::bind(addr).await.unwrap(),
+            app,
+        )
+        .await
+        .unwrap();
+    });
 
     // --- Step 2: Start NeuralBus controller ---
     let controller = BusController::start(BusConfig {

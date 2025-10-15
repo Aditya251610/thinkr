@@ -15,7 +15,7 @@ impl Settings {
     pub fn load() -> Result<Self, ConfigError> {
         let env = env::var("APP_ENV").unwrap_or_else(|_| "development".into());
 
-        let mut builder = Config::builder()
+        let builder = Config::builder()
             .add_source(File::with_name("config/default").required(false))
             .add_source(File::with_name(&format!("config/{}", env)).required(false))
             .add_source(Environment::default().separator("__"));
