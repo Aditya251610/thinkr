@@ -41,64 +41,77 @@ async fn main() -> Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
-        // --- Step 1.5: Connect to Postgres (optional) ---
-        dotenv().ok();
-        let database_url = std::env::var("DATABASE_URL").unwrap_or_default();
-        let pool = if database_url.is_empty() {
-            info!("No DATABASE_URL provided, running with file-only persistence");
-            None
-        } else {
-            match PgPoolOptions::new()
-                .max_connections(5)
-                .acquire_timeout(std::time::Duration::from_secs(60))
-                .connect(&database_url).await {
-                Ok(p) => {
-                    info!("Connected to Postgres at {}", database_url);
-                    // Ensure table exists
-                    if let Err(e) = sqlx::query(
-                        "CREATE TABLE IF NOT EXISTS memory_events (
-                            id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-                            created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-                            event_type TEXT NOT NULL,
-                            payload JSONB NOT NULL
-                        )",
-                    )
-                    .execute(&p)
-                    .await
-                    {
-                        error!(error = %e, "Failed to create memory_events table");
-                    }
-                    Some(p)
-                }
-                Err(e) => {
-                    error!(error = %e, "Failed to connect to Postgres (DATABASE_URL={})", database_url);
-                    None
-                }
-            }
-        };
-
-        // --- Step 1.5: Start Axum HTTP server ---
-        let http_port = settings.port;
-        // Prepare optional Qdrant vector store
-        let qdrant_url = std::env::var("QDRANT_URL").unwrap_or_default();
-        let qdrant_key = std::env::var("QDRANT_API_KEY").ok();
-        let vector_store = if qdrant_url.is_empty() {
-            None
-        } else {
-            let client = if let Some(k) = qdrant_key.as_deref() { QdrantClient::with_key(&qdrant_url, Some(k)) } else { QdrantClient::new(&qdrant_url) };
-            Some(std::sync::Arc::new(QdrantStore::new(client)) as std::sync::Arc<dyn common::vector_store::VectorStore>)
-        };
-
-        let pool_state = pool.clone();
-        let app_state = AppState::new(pool_state.clone(), vector_store.clone());
-        tokio::spawn(async move {
-            let router = http::build_http_routes();
-            let app = router.with_state(app_state);
-            let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
-            axum::serve(tokio::net::TcpListener::bind(addr).await.unwrap(), app)
+    // --- Step 1.5: Connect to Postgres (optional) ---
+    dotenv().ok();
+    let database_url = std::env::var("DATABASE_URL").unwrap_or_default();
+    let pool = if database_url.is_empty() {
+        info!("No DATABASE_URL provided, running with file-only persistence");
+        None
+    } else {
+        match PgPoolOptions::new()
+            .max_connections(5)
+            .acquire_timeout(std::time::Duration::from_secs(60))
+            .connect(&database_url).await {
+            Ok(p) => {
+                info!("Connected to Postgres at {}", database_url);
+                // Ensure table exists
+                if let Err(e) = sqlx::query(
+                    "CREATE TABLE IF NOT EXISTS memory_events (
+                        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                        created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                        event_type TEXT NOT NULL,
+                        payload JSONB NOT NULL
+                    )",
+                )
+                .execute(&p)
                 .await
-                .unwrap();
-        });
+                {
+                    error!(error = %e, "Failed to create memory_events table");
+                }
+                Some(p)
+            }
+            Err(e) => {
+                error!(error = %e, "Failed to connect to Postgres (DATABASE_URL={})", database_url);
+                None
+            }
+        }
+    };
+
+    // --- Step 1.6: Initialize Qdrant vector store (MOVED OUT OF HTTP SCOPE) ---
+    let qdrant_url = std::env::var("QDRANT_URL").unwrap_or_else(|_| "http://localhost:6333".to_string());
+    let qdrant_key = std::env::var("QDRANT_API_KEY").ok();
+    let vector_store = if qdrant_url.is_empty() {
+        info!("No QDRANT_URL provided, running without vector storage");
+        None
+    } else {
+        let client = if let Some(k) = qdrant_key.as_deref() { 
+            QdrantClient::with_key(&qdrant_url, Some(k)) 
+        } else { 
+            QdrantClient::new(&qdrant_url) 
+        };
+        
+        // Ensure the memory collection exists
+        if let Err(e) = client.ensure_collection("memory", 384).await {
+            error!(error = %e, "Failed to ensure 'memory' collection in Qdrant");
+            None
+        } else {
+            info!("✅ Qdrant 'memory' collection ready");
+            Some(std::sync::Arc::new(QdrantStore::new(client)) as std::sync::Arc<dyn common::vector_store::VectorStore>)
+        }
+    };
+
+    // --- Step 1.7: Start Axum HTTP server ---
+    let http_port = settings.port;
+    let pool_state = pool.clone();
+    let app_state = AppState::new(pool_state.clone(), vector_store.clone());
+    tokio::spawn(async move {
+        let router = http::build_http_routes();
+        let app = router.with_state(app_state);
+        let addr = std::net::SocketAddr::from(([0, 0, 0, 0], http_port));
+        axum::serve(tokio::net::TcpListener::bind(addr).await.unwrap(), app)
+            .await
+            .unwrap();
+    });
 
     // --- Step 2: Setup local data directory ---
     let data_dir = PathBuf::from("data/memory");
@@ -113,44 +126,20 @@ async fn main() -> Result<()> {
         info!("📝 Initialized empty memory log file");
     }
 
-    // --- Step 2.5: Connect to Postgres (optional) ---
-    dotenv().ok();
-    let database_url = std::env::var("DATABASE_URL").unwrap_or_default();
-    let pool = if database_url.is_empty() {
-        info!("No DATABASE_URL provided, running with file-only persistence");
-        None
-    } else {
-        match PgPool::connect(&database_url).await {
-            Ok(p) => {
-                info!("Connected to Postgres at {}", database_url);
-                // Ensure table exists
-                if let Err(e) = sqlx::query(r#"
-                    CREATE TABLE IF NOT EXISTS memory_events (
-                        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-                        created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-                        event_type TEXT NOT NULL,
-                        payload JSONB NOT NULL
-                    )
-                "#).execute(&p).await {
-                    error!(error = %e, "Failed to create memory_events table");
-                }
-                Some(p)
-            }
-            Err(e) => {
-                error!(error = %e, "Failed to connect to Postgres (DATABASE_URL={})", database_url);
-                None
-            }
-        }
-    };
-
-    // --- Step 3: Start Bus Controller ---
-    let bus = BusController::start(BusConfig {
-        inbound_capacity: 1024,
-        subscriber_capacity: 256,
-        send_timeout_ms: 500,
-    })
+    // --- Step 3: Start Bus Controller with Redis transport ---
+    let redis_url = std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    let bus = BusController::start_with_redis(
+        BusConfig {
+            inbound_capacity: 1024,
+            subscriber_capacity: 256,
+            send_timeout_ms: 500,
+        },
+        Some(redis_url),
+        Some("memory".to_string()),
+        Some("thinkr:bus:workflow".to_string()),  // Use workflow channel
+    )
     .await?;
-    info!("✅ BusController started for Memory Service");
+    info!("✅ BusController started for Memory Service with Redis transport");
 
     // --- Step 4: Register message handlers ---
     {
@@ -216,10 +205,16 @@ async fn main() -> Result<()> {
                         if let Some(id) = event_id {
                             let text = serde_json::to_string(&payload).unwrap();
                             let embedding = generate_embedding(&text);
-                            if let Err(e) = vec_store.upsert("memory", &id.to_string(), &embedding, &payload).await {
-                                error!(error = %e, "Failed to upsert embedding");
+                            info!(event_id = %id, "Upserting vector to Qdrant");
+                            match vec_store.upsert("memory", &id.to_string(), &embedding, &payload).await {
+                                Ok(_) => info!(event_id = %id, "✅ Vector upserted to Qdrant successfully"),
+                                Err(e) => error!(error = %e, event_id = %id, "Failed to upsert embedding"),
                             }
+                        } else {
+                            info!("Skipping vector upsert: event_id is None (Postgres insert may have failed)");
                         }
+                    } else {
+                        info!("Skipping vector upsert: vector_store is None (Qdrant not configured)");
                     }
 
                     // Fallback to file if no DB
@@ -252,23 +247,28 @@ async fn main() -> Result<()> {
 
     info!("🟢 Memory Service running — press Ctrl+C to stop.");
 
-    // --- Step 6: Heartbeat Loop ---
-    loop {
-        tokio::select! {
-            _ = tokio::signal::ctrl_c() => {
-                info!("🛑 Ctrl+C received — shutting down Memory Service");
-                break;
-            }
-            _ = sleep(Duration::from_secs(15)) => {
-                let evt = json!({
-                    "message": "Memory heartbeat",
-                    "service": "memory",
-                    "timestamp": chrono::Utc::now().to_rfc3339()
-                });
-                let _ = bus.publish(BusMessage::CognitiveEvent { event: evt }).await;
-            }
-        }
-    }
+    // --- Step 6: Shutdown Signal Handling (Heartbeat disabled) ---
+    // HEARTBEAT DISABLED TO PREVENT MESSAGE OVERLOAD
+    tokio::signal::ctrl_c().await.expect("Failed to wait for Ctrl+C");
+    info!("🛑 Ctrl+C received — shutting down Memory Service");
+    
+    // Old heartbeat loop (disabled):
+    // loop {
+    //     tokio::select! {
+    //         _ = tokio::signal::ctrl_c() => {
+    //             info!("🛑 Ctrl+C received — shutting down Memory Service");
+    //             break;
+    //         }
+    //         _ = sleep(Duration::from_secs(60)) => { // Reduced frequency
+    //             let evt = json!({
+    //                 "message": "Memory heartbeat",
+    //                 "service": "memory",
+    //                 "timestamp": chrono::Utc::now().to_rfc3339()
+    //             });
+    //             let _ = bus.publish(BusMessage::CognitiveEvent { event: evt }).await;
+    //         }
+    //     }
+    // }
 
     // --- Step 7: Shutdown ---
     bus.shutdown().await;

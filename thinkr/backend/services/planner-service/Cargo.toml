@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 # workspace local crates
 common = { path = "../../common" }
-neuralbus = { path = "../../neuralbus", features = ["redis-transport"] }
+neuralbus = { path = "../../neuralbus" }
 
 # runtime + utilities
 tokio = { workspace = true, features = ["full"] }

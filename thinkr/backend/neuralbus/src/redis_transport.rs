@@ -18,7 +18,8 @@ impl RedisTransport {
 
     /// Publish a generic JSON message to the configured channel
     pub async fn publish(&self, msg: &Value) -> anyhow::Result<()> {
-        let mut conn = self.client.get_async_connection().await?;
+        // Use multiplexed connection for better stability
+        let mut conn = self.client.get_multiplexed_async_connection().await?;
         // Wrap with envelope including origin and timestamp
         let mut envelope = serde_json::Map::new();
         envelope.insert("origin".to_string(), Value::String(self.service_name.clone()));
@@ -36,6 +37,8 @@ impl RedisTransport {
     {
         let mut backoff_secs = 1u64;
         loop {
+            // For pub/sub, we still need get_async_connection which supports into_pubsub()
+            // Multiplexed connections don't support pub/sub mode
             match self.client.get_async_connection().await {
                 Ok(conn) => {
                     let mut pubsub = conn.into_pubsub();

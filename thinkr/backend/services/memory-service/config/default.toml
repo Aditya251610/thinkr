@@ -1,0 +1,4 @@
+app_name = "Memory Service"
+environment = "production"
+port = 4150
+log_level = "info"

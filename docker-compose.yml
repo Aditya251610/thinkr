@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: thinkr
       POSTGRES_USER: thinkr
-      POSTGRES_PASSWORD: thinkr
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
@@ -26,6 +26,19 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    # For GPU support, add: runtime: nvidia, and NVIDIA_VISIBLE_DEVICES, etc.
+    # But for CPU-only: leave as is
+    # To pull models on startup, use command or init script
+    command: ["sh", "-c", "ollama serve & sleep 5 && ollama pull phi3:3.8b && wait"]
 
   api-gateway:
     build:
@@ -139,18 +152,21 @@ services:
 
   agent-service:
     build:
-      context: .
-      dockerfile: deployment/docker/agent-service.Dockerfile
+      context: thinkr/backend/services/agent-service/ai
+      dockerfile: Dockerfile
     ports:
-      - "4700:4700"
+      - "5050:5050"
     environment:
-      - DATABASE_URL=postgres://thinkr:thinkr@postgres/thinkr
       - REDIS_URL=redis://redis:6379
+      - MEMORY_URL=http://memory-service:4150
+      - OLLAMA_URL=http://ollama:11434
     depends_on:
-      - postgres
       - redis
+      - memory-service
+      - ollama
 
 volumes:
   postgres_data:
   qdrant_data:
   redis_data:
+  ollama_data:

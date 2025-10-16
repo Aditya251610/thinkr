@@ -32,14 +32,23 @@ async fn main() -> anyhow::Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
-    // 3️⃣ Initialize the NeuralBus system
+    // 3️⃣ Initialize the NeuralBus system with Redis transport
     let bus_cfg = BusConfig {
         inbound_capacity: 1024,
         subscriber_capacity: 64,
         send_timeout_ms: 300,
     };
-    let controller = BusController::start(bus_cfg).await?;
-    info!("🧠 NeuralBus initialized successfully");
+    let redis_url = std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    info!("🔌 Connecting to Redis at: {}", redis_url);
+    info!("📡 NeuralBus service name: kernel, channel: thinkr:bus:workflow");
+    
+    let controller = BusController::start_with_redis(
+        bus_cfg,
+        Some(redis_url.clone()),
+        Some("kernel".to_string()),
+        Some("thinkr:bus:workflow".to_string()),  // Use workflow channel
+    ).await?;
+    info!("✅ NeuralBus initialized successfully with Redis transport at {}", redis_url);
 
     // 4️⃣ Register default handlers (Planner, Executor, Logger)
     register_default_handlers(&controller).await;
@@ -57,20 +66,20 @@ async fn main() -> anyhow::Result<()> {
         }
     });
 
-    // 6️⃣ Heartbeat Loop
+    // 6️⃣ Heartbeat Loop - TEMPORARILY DISABLED for testing
     info!("🧩 Thinkr Kernel running — press Ctrl+C to stop.");
-    let heartbeat_controller = controller.clone();
-    tokio::spawn(async move {
-        loop {
-            tokio::time::sleep(Duration::from_secs(15)).await;
-            let evt = serde_json::json!({
-                "message": "Kernel heartbeat",
-                "service": "kernel",
-                "timestamp": chrono::Utc::now().to_rfc3339()
-            });
-            let _ = heartbeat_controller.publish(neuralbus::BusMessage::CognitiveEvent { event: evt }).await;
-        }
-    });
+    // let heartbeat_controller = controller.clone();
+    // tokio::spawn(async move {
+    //     loop {
+    //         tokio::time::sleep(Duration::from_secs(15)).await;
+    //         let evt = serde_json::json!({
+    //             "message": "Kernel heartbeat",
+    //             "service": "kernel",
+    //             "timestamp": chrono::Utc::now().to_rfc3339()
+    //         });
+    //         let _ = heartbeat_controller.publish(neuralbus::BusMessage::CognitiveEvent { event: evt }).await;
+    //     }
+    // });
 
     // 7️⃣ Listen for shutdown signals (Ctrl+C, SIGTERM)
     signal::ctrl_c().await.expect("Failed to listen for Ctrl+C");

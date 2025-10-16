@@ -27,9 +27,10 @@ pub async fn service_proxy(
 
     // Map service name to target base URL
     let base = match service.as_str() {
+        "auth" => cfg.auth_service_url.clone(),
         "monitor" => cfg.monitor_url.clone(),
-    "memory" => cfg.memory_url.clone(),
-    "agent" => cfg.agent_url.clone(),
+        "memory" => cfg.memory_url.clone(),
+        "agent" => cfg.agent_url.clone(),
         "kernel" => cfg.kernel_url.clone(),
         "planner" => cfg.planner_url.clone(),
         "reasoner" => cfg.reasoner_url.clone(),
@@ -41,7 +42,15 @@ pub async fn service_proxy(
     };
 
     // Build target URL
-    let target = format!("{}/{}", base.trim_end_matches('/'), path.trim_start_matches('/'));
+    // Auth service expects paths with /auth prefix, others don't need service prefix
+    let full_path = if service == "auth" {
+        // Auth service: /svc/auth/generate → /auth/generate
+        format!("auth/{}", path.trim_start_matches('/'))
+    } else {
+        // Other services: /svc/kernel/start-goal → /start-goal
+        path.to_string()
+    };
+    let target = format!("{}/{}", base.trim_end_matches('/'), full_path.trim_start_matches('/'));
 
     // Build reqwest request
     let mut builder = client.request(method.clone(), &target);

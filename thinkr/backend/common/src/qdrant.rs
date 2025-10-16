@@ -32,10 +32,38 @@ impl QdrantClient {
         QdrantClient { base: base_url.trim_end_matches('/').to_string(), client }
     }
 
+    /// Ensure a collection exists with the given vector size
+    pub async fn ensure_collection(&self, collection: &str, vector_size: usize) -> Result<()> {
+        // Check if collection exists
+        let check_url = format!("{}/collections/{}", self.base, collection);
+        let check_res = self.client.get(&check_url).send().await;
+        
+        if check_res.is_err() || !check_res.unwrap().status().is_success() {
+            // Create collection if it doesn't exist
+            let create_url = format!("{}/collections/{}", self.base, collection);
+            let body = serde_json::json!({
+                "vectors": {
+                    "size": vector_size,
+                    "distance": "Cosine"
+                }
+            });
+            self.client.put(&create_url).json(&body).send().await?;
+        }
+        Ok(())
+    }
+
     pub async fn upsert_point(&self, collection: &str, id: &str, vector: &[f64], payload: &serde_json::Value) -> Result<()> {
         let url = format!("{}/collections/{}/points?wait=true", self.base, collection);
         let body = serde_json::json!({ "points": [{ "id": id, "vector": vector, "payload": payload }] });
-        let _res = self.client.post(&url).json(&body).send().await?;
+        let res = self.client.put(&url).json(&body).send().await?;
+        
+        // Check response status and body
+        if !res.status().is_success() {
+            let status = res.status();
+            let error_body = res.text().await.unwrap_or_else(|_| "Unable to read error response".to_string());
+            return Err(anyhow::anyhow!("Qdrant upsert failed with status {}: {}", status, error_body));
+        }
+        
         Ok(())
     }
 

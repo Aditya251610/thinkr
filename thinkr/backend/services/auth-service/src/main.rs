@@ -18,15 +18,21 @@ async fn main() -> anyhow::Result<()> {
     dotenv().ok();
     tracing_subscriber::fmt().init();
     let pool = db::init_db(&std::env::var("DATABASE_URL")?).await?;
-    // Start in-process BusController so auth-service can publish/observe events
-    let controller = BusController::start(BusConfig::default()).await?;
+    // Start in-process BusController with Redis transport
+    let redis_url = std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    let controller = BusController::start_with_redis(
+        BusConfig::default(),
+        Some(redis_url),
+        Some("auth".to_string()),
+        Some("thinkr:bus:workflow".to_string()),  // Use workflow channel
+    ).await?;
     // spawn a minimal handler to receive Control messages (no-op)
     controller.spawn_handler("auth-service", move |_msg| async move {
         // Intentionally minimal - placeholder for future logic
     }).await;
     // Publish startup CognitiveEvent
     let _ = controller.publish(BusMessage::CognitiveEvent { event: json!({"service":"auth","message":"auth started"}) }).await;
-    info!("🔐 Auth Service starting on port 4000...");
+    info!("🔐 Auth Service starting on port 4000 with Redis transport...");
 
     // Heartbeat loop
     let heartbeat_controller = controller.clone();

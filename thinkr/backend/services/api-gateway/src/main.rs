@@ -151,6 +151,11 @@ async fn auth_middleware(
         return next.run(req).await;
     }
 
+    // EXCLUDE auth service endpoints from authentication (allow API key generation/validation/etc)
+    if path.starts_with("/svc/auth/") {
+        return next.run(req).await;
+    }
+
     // Extract API key
     let key_opt = extract_api_key(req.headers(), req.uri());
     let api_key = match key_opt {

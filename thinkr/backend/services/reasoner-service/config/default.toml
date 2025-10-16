@@ -1,0 +1,4 @@
+app_name = "Reasoner Service"
+environment = "production"
+port = 4400
+log_level = "info"

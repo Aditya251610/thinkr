@@ -24,16 +24,22 @@ async fn main() -> anyhow::Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
-    // Start NeuralBus controller
-    let controller = BusController::start(BusConfig {
-        inbound_capacity: 1024,
-        subscriber_capacity: 32,
-        send_timeout_ms: 300,
-    })
+    // Start NeuralBus controller with Redis transport
+    let redis_url = std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    let controller = BusController::start_with_redis(
+        BusConfig {
+            inbound_capacity: 1024,
+            subscriber_capacity: 32,
+            send_timeout_ms: 300,
+        },
+        Some(redis_url),
+        Some("executor".to_string()),
+        Some("thinkr:bus:workflow".to_string()),  // Use workflow channel
+    )
     .await
     .context("Failed to start BusController")?;
 
-    info!("✅ BusController started for Executor service");
+    info!("✅ BusController started for Executor service with Redis transport");
 
 
     // Spawn Axum HTTP server
@@ -217,19 +223,20 @@ async fn main() -> anyhow::Result<()> {
         error!(error = %e, "Failed to publish startup CognitiveEvent");
     }
 
+    // HEARTBEAT DISABLED TO PREVENT MESSAGE OVERLOAD
     // Heartbeat loop
-    let heartbeat_controller = controller.clone();
-    tokio::spawn(async move {
-        loop {
-            sleep(Duration::from_secs(15)).await;
-            let evt = json!({
-                "message": "Executor heartbeat",
-                "service": "executor",
-                "timestamp": chrono::Utc::now().to_rfc3339()
-            });
-            let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
-        }
-    });
+    // let heartbeat_controller = controller.clone();
+    // tokio::spawn(async move {
+    //     loop {
+    //         sleep(Duration::from_secs(60)).await; // Reduced frequency
+    //         let evt = json!({
+    //             "message": "Executor heartbeat",
+    //             "service": "executor",
+    //             "timestamp": chrono::Utc::now().to_rfc3339()
+    //         });
+    //         let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
+    //     }
+    // });
 
     tokio::select! {
         _ = tokio::signal::ctrl_c() => {

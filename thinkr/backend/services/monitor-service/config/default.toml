@@ -1,0 +1,4 @@
+app_name = "Monitor Service"
+environment = "production"
+port = 4100
+log_level = "info"

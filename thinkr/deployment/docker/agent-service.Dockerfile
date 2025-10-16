@@ -1,3 +1,10 @@
-FROM debian:bookworm-slim
+FROM rust:1.75-slim AS builder
 
-CMD ["echo", "agent service not included"]
+WORKDIR /app
+COPY . .
+RUN cargo build --release --package agent-service
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /app/target/release/agent-service /usr/local/bin/agent-service
+CMD ["agent-service"]

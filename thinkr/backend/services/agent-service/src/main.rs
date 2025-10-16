@@ -1,28 +1,72 @@
 
-mod http;
+use std::env;
+use anyhow::Context;
 use neuralbus::{BusConfig, BusController, BusMessage};
-use serde_json::json;
-use std::sync::Arc;
+use reqwest::Client;
+use serde_json::Value;
+use tracing::{error, info};
 
 #[tokio::main]
-async fn main() {
-    // Start bus controller so agent-service can publish/subscribe later
-    let controller = BusController::start(BusConfig::default()).await.expect("Failed to start BusController");
-    let controller_arc = Arc::new(controller);
-    let controller_clone = controller_arc.clone();
-    controller_clone.spawn_handler("agent-service", move |_msg| async move {
-        // placeholder for agent-side bus logic (handle Control messages, etc.)
-    }).await;
-    let _ = controller_clone.publish(BusMessage::CognitiveEvent { event: json!({"service":"agent","message":"agent started"}) }).await;
+async fn main() -> anyhow::Result<()> {
+    common::utils::logger::init_logger();
 
-    // For now, just start an HTTP server with /health endpoint
-    let port = std::env::var("AGENT_SERVICE_PORT")
-        .ok()
-        .and_then(|s| s.parse().ok())
-        .unwrap_or(4500);
-    let app = http::build_http_routes(controller_arc);
-    let addr = std::net::SocketAddr::from(([0, 0, 0, 0], port));
-    println!("Agent Service HTTP listening on {}", addr);
-    let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
-    axum::serve(listener, app).await.unwrap();
+    info!("🤖 Agent Service (Rust Proxy) starting");
+
+    // Start NeuralBus controller with Redis transport
+    let redis_url = env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    let controller = BusController::start_with_redis(
+        BusConfig::default(),
+        Some(redis_url),
+        Some("agent-service".to_string()),
+        Some("thinkr:bus:workflow".to_string()),
+    )
+    .await
+    .context("Failed to start BusController")?;
+
+    info!("✅ BusController started for Agent service with Redis transport");
+
+    let client = Client::new();
+    let controller_for_handler = controller.clone();
+
+    controller
+        .spawn_handler("agent-service", move |msg_arc| {
+            let controller = controller_for_handler.clone();
+            let client = client.clone();
+            async move {
+                let payload = match &*msg_arc {
+                    BusMessage::ExecutionResult { result } => Some(result.clone()),
+                    BusMessage::GoalUpdate { payload, .. } => Some(payload.clone()),
+                    _ => None,
+                };
+
+                if let Some(payload) = payload {
+                    info!("📨 Received event: {:?}", msg_arc.kind());
+                    match send_to_python(&client, &payload).await {
+                        Ok(ai_response) => {
+                            let cognitive_event = BusMessage::CognitiveEvent { event: ai_response };
+                            if let Err(e) = controller.publish(cognitive_event).await {
+                                error!("Failed to publish CognitiveEvent: {:?}", e);
+                            } else {
+                                info!("📤 Published CognitiveEvent");
+                            }
+                        }
+                        Err(e) => error!("Failed to get AI response: {:?}", e),
+                    }
+                }
+            }
+        })
+        .await;
+
+    // Keep the main task alive
+    tokio::signal::ctrl_c().await?;
+    info!("🛑 Agent Service shutting down");
+    Ok(())
+}
+
+async fn send_to_python(client: &Client, payload: &Value) -> anyhow::Result<Value> {
+    let python_url = env::var("PYTHON_AI_URL").unwrap_or_else(|_| "http://localhost:5050".to_string());
+    let url = format!("{}/ai/analyze", python_url);
+    let response = client.post(&url).json(payload).send().await?;
+    let json: Value = response.json().await?;
+    Ok(json)
 }

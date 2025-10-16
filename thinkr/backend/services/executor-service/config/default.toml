@@ -1,0 +1,4 @@
+app_name = "Executor Service"
+environment = "production"
+port = 4500
+log_level = "info"

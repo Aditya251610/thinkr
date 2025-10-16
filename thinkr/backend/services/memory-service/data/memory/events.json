@@ -1,1 +1,2453 @@
-[]
+[
+  {
+    "payload": {
+      "event": {
+        "message": "Memory service online",
+        "service": "memory"
+      }
+    },
+    "timestamp": "2025-10-15T11:48:22.849201957+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:48:37.850431937+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:48:37.850743557+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:48:52.851354493+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:48:52.851682352+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:49:07.852595971+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:49:07.852938568+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:49:22.854828028+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:49:22.855156616+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:49:37.856079749+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:49:37.856463219+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:49:52.857483024+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:49:52.857766674+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:50:07.858393676+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:50:07.858740837+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:50:22.859897649+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:50:22.860204038+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:50:37.861482470+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:50:37.861819653+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:50:52.862097300+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:50:52.862466503+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:51:07.863659784+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:51:07.863955998+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:51:22.865394347+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:51:22.865707636+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:51:37.866036369+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:51:37.866434217+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:51:52.867865976+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:51:52.868263046+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:52:07.869600729+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:52:07.869974604+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:52:22.871092357+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:52:22.871487011+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:52:37.872782701+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:52:37.873164981+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:52:52.874677875+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:52:52.875030439+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:53:07.877009299+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:53:07.877408684+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:53:22.878925399+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:53:22.879278194+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:53:37.880384386+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:53:37.880669815+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:53:52.881924154+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:53:52.882258915+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:54:07.883498936+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:54:07.883789937+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:54:22.884161617+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:54:22.884496430+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:54:37.885886631+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:54:37.886254785+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:54:52.887793423+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:54:52.888161988+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:55:07.889670227+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:55:07.889969287+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:55:22.891662031+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:55:22.892001627+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:55:37.893442267+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:55:37.893768027+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:55:52.894180166+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:55:52.894534220+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:56:07.895809892+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:56:07.896227344+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:56:22.897480015+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:56:22.897834599+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:56:37.898061522+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:56:37.898431967+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:56:52.899354440+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:56:52.899667427+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:57:07.900460238+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:57:07.900799643+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:57:22.901478472+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:57:22.901831744+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:57:37.902690088+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:57:37.903032259+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:57:52.904827050+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:57:52.905227699+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:58:07.906950166+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:58:07.907304519+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:58:22.908397742+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:58:22.908731016+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:58:37.909405649+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:58:37.909797561+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:58:52.910679561+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:58:52.911029475+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:59:07.913009580+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:59:07.913372864+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:59:22.914144012+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:59:22.914444879+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:59:37.915364687+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:59:37.915677954+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T11:59:52.916516228+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T11:59:52.916800994+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:00:07.917140520+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:00:07.917462213+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:00:22.918179673+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:00:22.918505522+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:00:37.919469325+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:00:37.919825690+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:00:52.920790632+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:00:52.921078732+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:01:07.922150274+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:01:07.922485632+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:01:22.923480070+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:01:22.923795143+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:01:37.925077315+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:01:37.925515678+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:01:52.926261895+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:01:52.926642194+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:02:07.927469189+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:02:07.927831326+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:02:22.928817100+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:02:22.929191250+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:02:37.930551361+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:02:37.930877070+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:02:52.931470110+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:02:52.931898489+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:03:07.932986814+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:03:07.933381941+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:03:22.934635696+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:03:22.934978404+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:03:37.936392418+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:03:37.936734874+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:03:52.937982430+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:03:52.938358911+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:04:07.939429997+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:04:07.939778986+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:04:22.941089917+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:04:22.941471201+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:04:37.942827394+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:04:37.943205641+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:04:52.944515310+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:04:52.944869559+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:05:07.945177470+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:05:07.945534384+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:05:22.946659288+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:05:22.947020193+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:05:37.950300999+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:05:37.950641052+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:05:52.951906569+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:05:52.952277860+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:06:07.953686705+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:06:07.954018663+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:06:22.955473802+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:06:22.955805073+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:06:37.956970088+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:06:37.957312089+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:06:52.958506498+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:06:52.958875100+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:07:07.959387569+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:07:07.959714571+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:07:22.960999881+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:07:22.961344928+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:07:37.963016236+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:07:37.963396198+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:07:52.964889529+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:07:52.965251677+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:08:07.966171067+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:08:07.966487996+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:08:22.967454425+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:08:22.967789922+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:08:37.968264873+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:08:37.968648267+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:08:52.969060598+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:08:52.969425794+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:09:07.970641705+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:09:07.971028758+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:09:22.974688421+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:09:22.975047262+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:09:37.976869637+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:09:37.977242361+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:09:52.978527665+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:09:52.978864362+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:10:07.979324645+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:10:07.979669551+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:10:22.980777741+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:10:22.981159906+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:10:37.983729674+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:10:37.984070932+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:10:52.985199992+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:10:52.985553173+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:11:07.986179035+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:11:07.986515581+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:11:22.987477851+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:11:22.987756972+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:11:37.988042379+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:11:37.988362248+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:11:52.989709893+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:11:52.990060730+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:12:07.991631297+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:12:07.991986158+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:12:22.993560081+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:12:22.993882187+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:12:37.994736088+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:12:37.995129381+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:12:52.996471402+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:12:52.996795835+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:13:07.997375051+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:13:07.997696981+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:13:22.998487333+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:13:22.998823445+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:13:37.999555890+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:13:37.999956604+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:13:53.000828980+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:13:53.001148363+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:14:08.002477601+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:14:08.002834353+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:14:23.007331322+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:14:23.007647338+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:14:38.008304261+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:14:38.008639719+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:14:53.009594500+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:14:53.009944316+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:15:08.011130734+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:15:08.011444941+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:15:23.012295211+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:15:23.012598790+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:15:38.013543146+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:15:38.013915873+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:15:53.014986195+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:15:53.015322230+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:16:08.016605105+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:16:08.016930495+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:16:23.018383270+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:16:23.018807161+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:16:38.019158902+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:16:38.019526435+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:16:53.021299778+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:16:53.021657308+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:17:08.022632853+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:17:08.022986333+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:17:23.024299768+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:17:23.024618974+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:17:38.025606353+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:17:38.025951656+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:17:53.028006566+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:17:53.028387385+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:18:08.031228971+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:18:08.031592151+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:18:23.032877110+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:18:23.033253363+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:18:38.034451846+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:18:38.034864614+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:18:53.035968218+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:18:53.036339152+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:19:08.037416667+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:19:08.037716244+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:19:23.038053155+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:19:23.038477989+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:19:38.039999563+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:19:38.040385842+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:19:53.041441650+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:19:53.041784616+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:20:08.042870006+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:20:08.043214752+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:20:23.044791196+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:20:23.045145509+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:20:38.046178850+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:20:38.046521311+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:20:53.047848392+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:20:53.048245931+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:21:08.049499780+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:21:08.049818171+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:21:23.050270962+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:21:23.050636804+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:21:38.051258301+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:21:38.051586268+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:21:53.054579302+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:21:53.054953565+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:22:08.056188860+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:22:08.056530682+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:22:23.057869038+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:22:23.058221865+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:22:38.059419646+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:22:38.059710465+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:22:53.060919471+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:22:53.061280973+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:23:08.062893619+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:23:08.063309142+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:23:23.064296777+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:23:23.064666951+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:23:38.065382186+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:23:38.065705039+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:23:53.065980938+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:23:53.066328419+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:24:08.067831298+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:24:08.068234648+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:24:23.069075554+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:24:23.069436656+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:24:38.070858433+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:24:38.071205994+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:24:53.072497967+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:24:53.072867309+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:25:08.073839024+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:25:08.074207148+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:25:23.075676504+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:25:23.076014217+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:25:38.078350441+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:25:38.078717359+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:25:53.079004383+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:25:53.079320210+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:26:08.080759405+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:26:08.081098032+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:26:23.082595175+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:26:23.082921509+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:26:38.083987007+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:26:38.084321165+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:26:53.085607896+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:26:53.085916625+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:27:08.087462378+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:27:08.087825571+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:27:23.088420801+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:27:23.088771662+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:27:38.089564402+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:27:38.089890285+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:27:53.090750648+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:27:53.091161963+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:28:08.093274772+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:28:08.093602381+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:28:23.094489436+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:28:23.094837959+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:28:38.095669746+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:28:38.095998045+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:28:53.097720664+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:28:53.098042862+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:29:08.099382124+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:29:08.099717899+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:29:23.102180129+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:29:23.102512758+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:29:38.103844579+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:29:38.104214895+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:29:53.105970362+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:29:53.106346681+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:30:08.107054340+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:30:08.107383302+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:30:23.108877372+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:30:23.109236143+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:30:38.111259351+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:30:38.111579601+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:30:53.112994593+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:30:53.113398922+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:31:08.114073563+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:31:08.114469604+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:31:23.115248929+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:31:23.115602633+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:31:38.116157541+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:31:38.116504250+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:31:53.117699010+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:31:53.118018153+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:32:08.119307067+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:32:08.119601829+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:32:23.120976816+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:32:23.121314820+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:32:38.122952318+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:32:38.123324374+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:32:53.124295367+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:32:53.124646849+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:33:08.125242681+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:33:08.125549519+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:33:23.126508047+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:33:23.126792846+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:33:38.127627358+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:33:38.127946355+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:33:53.129708608+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:33:53.130026309+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:34:08.131555599+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:34:08.131910339+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:34:23.135127518+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:34:23.135446682+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:34:38.136324394+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:34:38.136654552+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:34:53.137567719+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:34:53.137898498+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:35:08.138904878+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:35:08.139255104+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:35:23.140146550+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:35:23.140462271+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:35:38.141383905+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:35:38.141700117+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:35:53.142373585+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:35:53.142666164+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:36:08.143933842+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:36:08.144285570+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:36:23.145268267+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:36:23.145582719+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:36:38.146074224+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:36:38.146441934+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:36:53.149449426+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:36:53.149776129+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:37:08.150877545+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:37:08.151228023+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:37:23.152312437+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:37:23.152642016+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:37:38.153782517+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:37:38.154181193+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:37:53.155562422+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:37:53.155914221+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:38:08.158923448+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:38:08.159283335+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:38:23.160392362+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:38:23.160683248+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:38:38.161293299+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:38:38.161684955+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:38:53.162904991+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:38:53.163293561+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:39:08.164484768+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:39:08.164855163+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:39:23.165173734+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:39:23.165468449+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:39:38.166858694+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:39:38.167218078+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:39:53.168261866+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:39:53.168602072+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:40:08.169850282+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:40:08.170214719+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:40:23.171696313+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:40:23.172007946+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:40:38.173101488+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:40:38.173405552+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:40:53.174860707+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:40:53.175242180+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:41:08.176525596+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:41:08.176874931+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:41:23.177359318+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:41:23.177662652+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:41:38.178684594+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:41:38.179030030+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:41:53.182619662+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:41:53.182963342+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:42:08.184240291+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:42:08.184568552+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:42:23.185928536+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:42:23.186236238+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:42:38.187593156+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:42:38.187940883+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:42:53.189458561+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:42:53.189799806+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:43:08.190880048+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:43:08.191249235+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:43:23.192557692+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:43:23.192871250+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory heartbeat",
+        "service": "memory",
+        "timestamp": "2025-10-15T12:43:38.193395792+00:00"
+      }
+    },
+    "timestamp": "2025-10-15T12:43:38.193702950+00:00",
+    "type": "CognitiveEvent"
+  },
+  {
+    "payload": {
+      "event": {
+        "message": "Memory service online",
+        "service": "memory"
+      }
+    },
+    "timestamp": "2025-10-16T11:14:06.096361848+00:00",
+    "type": "CognitiveEvent"
+  }
+]

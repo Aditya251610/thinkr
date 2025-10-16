@@ -11,8 +11,8 @@ use tokio::time::{sleep, Duration, Instant};
 use tokio::sync::Mutex as TokioMutex;
 use tracing::{error, info, warn};
 
-/// Heartbeat interval (seconds)
-const HEARTBEAT_INTERVAL_SECS: u64 = 10;
+/// Heartbeat interval (seconds) - Increased to reduce message volume
+const HEARTBEAT_INTERVAL_SECS: u64 = 60;
 /// Retry attempts for publishing
 const PUBLISH_RETRIES: usize = 3;
 /// Delay between publish retries
@@ -65,14 +65,20 @@ async fn main() -> Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
-    // Start bus controller
-    let controller = BusController::start(BusConfig {
-        inbound_capacity: 1024,
-        subscriber_capacity: 256,
-        send_timeout_ms: 500,
-    })
+    // Start bus controller with Redis transport
+    let redis_url = std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    let controller = BusController::start_with_redis(
+        BusConfig {
+            inbound_capacity: 1024,
+            subscriber_capacity: 256,
+            send_timeout_ms: 500,
+        },
+        Some(redis_url),
+        Some("reasoner".to_string()),
+        Some("thinkr:bus:workflow".to_string()),  // Use workflow channel
+    )
     .await?;
-    info!("✅ BusController started for Reasoner Service");
+    info!("✅ BusController started for Reasoner Service with Redis transport");
 
     // Shared stats (wrapped in an Arc<Mutex<_>> to share with handlers)
     let stats = Arc::new(TokioMutex::new(ReasonerStats::default()));

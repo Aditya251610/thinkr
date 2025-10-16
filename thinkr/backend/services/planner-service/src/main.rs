@@ -38,7 +38,7 @@ async fn register_planner_handlers(controller: &BusController, pool: Option<PgPo
                 async move {
                     match &*msg {
                         BusMessage::GoalSubmitted { goal_id, payload } => {
-                            tracing::info!(goal_id = %goal_id, ?payload, "Planner: received goal");
+                            tracing::info!(goal_id = %goal_id, ?payload, "🎯 Planner: received goal");
 
                             // Persist goal if DB available
                             if let Some(pool) = &pool {
@@ -95,6 +95,7 @@ async fn register_planner_handlers(controller: &BusController, pool: Option<PgPo
 
                                 // clone the update because we may publish it locally and also
                                 // send it over Redis (both consume the value)
+                                // Publish GoalUpdate to NeuralBus (will auto-forward to Redis via bridge)
                                 if let Err(e) = controller
                                     .publish(BusMessage::GoalUpdate {
                                         goal_id: goal_id.clone(),
@@ -105,40 +106,19 @@ async fn register_planner_handlers(controller: &BusController, pool: Option<PgPo
                                     error!(error = %e, "Planner: failed to publish GoalUpdate");
                                 }
 
-                                // If configured, also publish via Redis for cross-process delivery
-                                if let Ok(redis_url) = std::env::var("REDIS_URL") {
-                                    let channel = std::env::var("NEURALBUS_REDIS_CHANNEL").unwrap_or_else(|_| "thinkr:bus:global".to_string());
-                                        if let Ok(redis) = RedisTransport::new(&redis_url, &channel, &std::env::var("SERVICE_NAME").unwrap_or_else(|_| "planner".to_string())).await {
-                                            // publish envelope with kind and payload; clone values to avoid moves
-                                            let env = serde_json::json!({"kind":"GoalUpdate","payload": {"goal_id": goal_id.clone(), "update": update.clone()}});
-                                            let _ = redis.publish(&env).await;
-                                        }
-                                }
-
-                                // Optionally emit small cognitive event about planning progress
-                                if let Err(e) = controller
-                                    .publish(BusMessage::CognitiveEvent {
-                                        event: json!({
-                                            "service": "planner",
-                                            "message": format!("Planned task for goal {}", goal_id),
-                                        }),
-                                    })
-                                    .await
-                                {
-                                    error!(error = %e, "Planner: failed to publish CognitiveEvent");
-                                }
+                                // NOTE: No longer manually publishing to Redis - the BusController bridge handles it
 
                                 // Simulate time taken to plan each task (remove or tune for production)
                                 tokio::time::sleep(Duration::from_millis(50)).await;
                             }
 
-                            tracing::info!(goal_id = %goal_id, "Planner: finished planning for goal");
+                            tracing::info!(goal_id = %goal_id, "✅ Planner: finished planning for goal");
                         }
                         _ => {}
                     }
                 }
             }
-        });
+        }).await; // CRITICAL: Must await spawn_handler!
 
 }
 
@@ -148,9 +128,15 @@ async fn main() -> anyhow::Result<()> {
     let settings = Settings::load().context("Failed to load settings")?;
     init_logger();
 
-    // Set up NeuralBus
+    // Set up NeuralBus with Redis transport
     let bus_config = BusConfig::default();
-    let controller = BusController::start(bus_config).await?;
+    let redis_url = std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    let controller = BusController::start_with_redis(
+        bus_config,
+        Some(redis_url),
+        Some("planner".to_string()),
+        Some("thinkr:bus:workflow".to_string()),  // Use workflow channel
+    ).await?;
 
     // Connect to Postgres for persistence (optional)
     dotenv().ok();
@@ -199,19 +185,20 @@ async fn main() -> anyhow::Result<()> {
     // Register planner handlers
     register_planner_handlers(&controller, pool.clone()).await;
 
+    // HEARTBEAT DISABLED TO PREVENT MESSAGE OVERLOAD
     // Heartbeat loop
-    let heartbeat_controller = controller.clone();
-    tokio::spawn(async move {
-        loop {
-            tokio::time::sleep(Duration::from_secs(15)).await;
-            let evt = json!({
-                "message": "Planner heartbeat",
-                "service": "planner",
-                "timestamp": chrono::Utc::now().to_rfc3339()
-            });
-            let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
-        }
-    });
+    // let heartbeat_controller = controller.clone();
+    // tokio::spawn(async move {
+    //     loop {
+    //         tokio::time::sleep(Duration::from_secs(60)).await; // Reduced frequency
+    //         let evt = json!({
+    //             "message": "Planner heartbeat",
+    //             "service": "planner",
+    //             "timestamp": chrono::Utc::now().to_rfc3339()
+    //         });
+    //         let _ = heartbeat_controller.publish(BusMessage::CognitiveEvent { event: evt }).await;
+    //     }
+    // });
 
     // Build Axum HTTP server
     let router = http::build_http_routes(controller.clone());

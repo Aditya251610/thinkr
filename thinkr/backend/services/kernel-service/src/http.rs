@@ -28,15 +28,21 @@ pub fn build_http_routes(controller: BusController) -> Router {
                         "goal_id": goal_id.clone()
                     });
 
-                    if let Err(e) = ctrl.publish(BusMessage::GoalSubmitted {
+                    tracing::info!("📤 Attempting to publish GoalSubmitted for goal_id: {}", goal_id);
+                    
+                    match ctrl.publish(BusMessage::GoalSubmitted {
                         goal_id: goal_id.clone(),
-                        payload,
+                        payload: payload.clone(),
                     }).await {
-                        error!(error = %e, "Failed to publish GoalSubmitted from /start-goal");
-                        return Json(json!({ "error": e.to_string() }));
+                        Ok(_) => {
+                            tracing::info!("✅ Successfully published GoalSubmitted to NeuralBus, goal_id: {}", goal_id);
+                            Json(json!({ "status": "goal submitted", "goal_id": goal_id }))
+                        }
+                        Err(e) => {
+                            error!(error = %e, "❌ Failed to publish GoalSubmitted from /start-goal");
+                            Json(json!({ "error": e.to_string(), "goal_id": goal_id }))
+                        }
                     }
-
-                    Json(json!({ "status": "goal submitted", "goal_id": goal_id }))
                 }
             }
         }))

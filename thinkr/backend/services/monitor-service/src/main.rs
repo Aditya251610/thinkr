@@ -29,14 +29,20 @@ async fn main() -> Result<()> {
         settings.app_name, settings.environment, settings.port
     );
 
-    // --- Step 2: Start NeuralBus controller ---
-    let controller = BusController::start(BusConfig {
-        inbound_capacity: 1024,
-        subscriber_capacity: 256,
-        send_timeout_ms: 500,
-    })
+    // --- Step 2: Start NeuralBus controller with Redis transport ---
+    let redis_url = std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://localhost:6379".to_string());
+    let controller = BusController::start_with_redis(
+        BusConfig {
+            inbound_capacity: 1024,
+            subscriber_capacity: 256,
+            send_timeout_ms: 500,
+        },
+        Some(redis_url),
+        Some("monitor".to_string()),
+        Some("thinkr:bus:workflow".to_string()),  // Use workflow channel  
+    )
     .await?;
-    info!("✅ BusController started for Monitor Service");
+    info!("✅ BusController started for Monitor Service with Redis transport");
 
     // Shared state for service heartbeats
     let service_state: ServiceMap = Arc::new(Mutex::new(HashMap::new()));
